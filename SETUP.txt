@@ -1,0 +1,5 @@
+1. Extract this ZIP. Open index.html in your browser. No npm needed.
+2. Copy these files into your profile repository aytajshakarzade/aytajshakarzade, replacing the older portfolio files. Commit and push to main.
+3. GitHub Settings > Pages > Deploy from a branch > main > / (root).
+4. Open https://aytajshakarzade.github.io/aytajshakarzade/
+README uses a static preview and direct shortcuts; JavaScript windows work in Pages or index.html.

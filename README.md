@@ -1,132 +1,244 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:101827,55:274766,100:6574CD&height=125&section=header" width="100%" alt="" />
+<a href="https://aytajshakarzade.github.io/aytajshakarzade/"><img src="assets/desktop-preview.png" width="100%" alt="Interactive personal desktop: click to launch the workspace"></a>
 
-# Aytaj Shakarzade
+<sub><a href="https://aytajshakarzade.github.io/aytajshakarzade/"><b>Open interactive desktop ↗</b></a> · Explore the folders below without leaving GitHub.</sub>
 
-### Software Engineering · Artificial Intelligence · Product Development
-
-**Building intelligent products around real-world problems.**
-
-From early-stage ideas to working applications — combining engineering, AI and a product-driven mindset.
-
-<a href="https://www.linkedin.com/in/aytaj-shakarzade-a29b98353/"><img src="https://img.shields.io/badge/LinkedIn-Let%27s%20connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<a href="https://github.com/aytajshakarzade?tab=repositories"><img src="https://img.shields.io/badge/GitHub-Explore%20my%20work-24292F?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repositories" /></a>
-
-Baku, Azerbaijan
-
+<table><tr>
+<td align="center" width="12.5%"><a href="https://github.com/aytajshakarzade/aytajshakarzade#project-explorer"><img src="assets/folder.svg" width="39" alt=""><br><sub><b>Projects</b></sub></a></td>
+<td align="center" width="12.5%"><a href="https://www.linkedin.com/in/aytaj-shakarzade-a29b98353/"><img src="assets/linkedin.svg" width="39" alt=""><br><sub><b>LinkedIn</b></sub></a></td>
+<td align="center" width="12.5%"><a href="https://github.com/aytajshakarzade?tab=repositories"><img src="assets/github.svg" width="39" alt=""><br><sub><b>GitHub</b></sub></a></td>
+<td align="center" width="12.5%"><a href="https://aytajshakarzade.github.io/aytajshakarzade/#about"><img src="assets/doc.svg" width="39" alt=""><br><sub><b>About Me</b></sub></a></td>
+<td align="center" width="12.5%"><a href="https://aytajshakarzade.github.io/aytajshakarzade/#skills"><img src="assets/code.svg" width="39" alt=""><br><sub><b>Tech Stack</b></sub></a></td>
+<td align="center" width="12.5%"><a href="https://aytajshakarzade.github.io/aytajshakarzade/#journey"><img src="assets/folder-work.svg" width="39" alt=""><br><sub><b>My Journey</b></sub></a></td>
+<td align="center" width="12.5%"><a href="https://aytajshakarzade.github.io/aytajshakarzade/#ai"><img src="assets/folder-ai.svg" width="39" alt=""><br><sub><b>AI Lab</b></sub></a></td>
+<td align="center" width="12.5%"><a href="https://aytajshakarzade.github.io/aytajshakarzade/#terminal"><img src="assets/terminal.svg" width="39" alt=""><br><sub><b>Terminal</b></sub></a></td>
+</tr></table>
 </div>
 
 ---
 
-## 01 / About me
+<img src="assets/pc.svg" width="23" alt=""> **This PC** / Documents / Personal portfolio
 
-I'm a software developer and AI practitioner with an interest in turning complex problems into intuitive, useful digital products. My work spans full-stack development, AI-powered applications, workflow automation, data-driven decision support and startup prototyping.
+<details>
+<summary><img src="assets/doc.svg" width="21" alt=""> <b>About Me.txt</b></summary>
 
-I'm currently expanding my expertise in artificial intelligence through Code Academy and exploring entrepreneurship through SABAH Academy. I also contribute to web development initiatives as a Website Development Team Lead at Agrarian Development Volunteers.
+### Aytaj Shakarzade
 
-I enjoy working across the entire product journey: understanding the problem, designing the solution, building the prototype, testing the assumptions and improving the experience.
+**Software engineering · Artificial intelligence · Product development**
 
-| Engineering | Artificial intelligence | Product & innovation |
-| :--- | :--- | :--- |
-| Full-stack applications | LLM integration | MVP development |
-| REST APIs & databases | AI agents & automation | UI/UX & product strategy |
-| Web architecture | Data-driven analysis | Hackathons & teamwork |
+I build and explore digital products at the intersection of technology and entrepreneurship. My work focuses on practical AI applications, full-stack systems, data-driven decisions and thoughtful product experiences.
 
-## 02 / Selected projects
+Currently studying artificial intelligence at Code Academy and entrepreneurship at SABAH Academy, while contributing to website development as a team lead at Agrarian Development Volunteers.
 
-A curated selection of personal and collaborative work across AI, SaaS, climate technology, recruitment and agricultural innovation.
+Baku, Azerbaijan · [LinkedIn](https://www.linkedin.com/in/aytaj-shakarzade-a29b98353/) · [GitHub](https://github.com/aytajshakarzade)
 
-| Project | What it does | Explore |
-| :--- | :--- | :--- |
-| **Signal Studio** | AI-assisted content creation, brand voice, campaign planning, content calendars and team collaboration. | [Repository](https://github.com/aytajshakarzade/Signal) · [Demo](https://signal-hzo6.onrender.com/) |
-| **Faktura Verify** | AI-assisted invoice generation and verification with structured imports, deterministic financial checks and approval-based exports. | [Repository](https://github.com/aytajshakarzade/verifyy) · [Demo](https://faktura-verify.onrender.com/) |
-| **SilentInterview** | Recruitment SaaS with candidate and recruiter workflows, AI-assisted interviews and role-based administration. | [Repository](https://github.com/aytajshakarzade/SilentInterview-Project) |
-| **Caspia / Urbanova** | Collaborative climate and urban-heat decision-support project using NASA POWER and satellite data to investigate environmental trends. | [Repository](https://github.com/aytajshakarzade/Caspia) |
-| **TomorrowProof** | Building climate-readiness screening prototype combining historical climate data, preliminary risk signals and an AI copilot. | [Repository](https://github.com/aytajshakarzade/TomorrowProof) |
-| **ReytUp** | Location intelligence for businesses, combining OpenStreetMap data, competitive context, accessibility and financial scenarios. | [Repository](https://github.com/aytajshakarzade/ReytUp) |
-| **SoilMate** | Agricultural robotics concept with a web interface for soil monitoring, field data, alerts and rover control. | [Dashboard](https://github.com/aytajshakarzade/SoilMate-project) · [Rover](https://github.com/aytajshakarzade/SoilMate-Rover) |
-| **Smart Queue API** | REST API for managing customer queues, queue positions and service workflows. | [Repository](https://github.com/aytajshakarzade/smart-queue-api) |
+</details>
 
-> These projects include prototypes and collaborative builds. See the individual repositories for implementation details, setup requirements and integration status.
+### Project explorer
 
-## 03 / Technologies & tools
+<details open>
+<summary><img src="assets/folder.svg" width="22" alt=""> <b>My Projects</b></summary>
 
-**Languages**
+<details>
+<summary><img src="assets/folder-ai.svg" width="20" alt=""> <b>AI & Automation</b></summary>
 
-![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-334155?style=flat-square)
+#### [Signal Studio](https://github.com/aytajshakarzade/Signal)
 
-**Application development**
+An integrated workspace for content briefs, captions, campaign ideas, a content calendar and team roles. Optional provider integrations require configuration.
 
-![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![Entity Framework Core](https://img.shields.io/badge/Entity_Framework_Core-6244A7?style=flat-square)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-303030?style=flat-square&logo=express&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+`Node.js · JavaScript · Groq · REST API`
 
-**AI & intelligent workflows**
+[Source code](https://github.com/aytajshakarzade/Signal) · [Live demo](https://signal-hzo6.onrender.com/)
 
-![LLMs](https://img.shields.io/badge/Large_Language_Models-495579?style=flat-square)
-![OpenAI](https://img.shields.io/badge/OpenAI_API-202123?style=flat-square&logo=openai&logoColor=white)
-![Groq](https://img.shields.io/badge/Groq-F55036?style=flat-square)
-![AI Agents](https://img.shields.io/badge/AI_Agents-5965A8?style=flat-square)
-![Prompt Engineering](https://img.shields.io/badge/Prompt_Engineering-6D5BA6?style=flat-square)
+#### [Faktura Verify](https://github.com/aytajshakarzade/verifyy)
 
-**Data, infrastructure & deployment**
+Imports spreadsheet data, generates invoices, checks totals and VAT, detects duplicate documents and supports human approval before export.
 
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
-![Render](https://img.shields.io/badge/Render-20232A?style=flat-square&logo=render&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+`Python · FastAPI · SQLite / PostgreSQL · OCR`
 
-## 04 / Beyond the code
+[Source code](https://github.com/aytajshakarzade/verifyy) · [Live demo](https://faktura-verify.onrender.com/)
 
-| Experience | Focus |
-| :--- | :--- |
-| **Code Academy** | Artificial Intelligence program |
-| **SABAH Academy** | Entrepreneurship and startup development |
-| **Agrarian Development Volunteers** | Website Development Team Lead |
-| **Industry 4.0 Hackathon 2026** | Selected among 30 participants from 300 applicants; developed Faktura Verify |
-| **NASA Space Apps 2026** | Collaborative climate-data and urban-heat decision-support project |
+#### [SilentInterview](https://github.com/aytajshakarzade/SilentInterview-Project)
 
-## 05 / What I'm exploring
+A full-stack interview and recruitment platform with candidate and recruiter workflows, an admin role and optional AI features.
 
-- AI agents that solve concrete operational problems, not just conversational tasks.
-- Reliable AI integrations that combine model outputs with structured validation and human oversight.
-- SaaS architecture, thoughtful interfaces and practical product experimentation.
-- Applied AI in agriculture, climate technology, business automation and decision support.
+`React · ASP.NET Core · PostgreSQL · Docker`
 
-## 06 / GitHub activity
+[Source code](https://github.com/aytajshakarzade/SilentInterview-Project)
+
+</details>
+
+<details>
+<summary><img src="assets/folder-climate.svg" width="20" alt=""> <b>Climate & AgriTech</b></summary>
+
+#### [SoilMate](https://github.com/aytajshakarzade/SoilMate-project)
+
+An agricultural rover project and web dashboard concept for field observations, monitoring and digital agronomy.
+
+`AgriTech · Web dashboard · Robotics concept`
+
+[Source code](https://github.com/aytajshakarzade/SoilMate-project)
+
+#### [Caspia](https://github.com/aytajshakarzade/Caspia)
+
+NASA Space Apps project integrating climate data, vegetation and land surface temperature analysis with statistical trend assessment.
+
+`Python · NASA POWER · Landsat · Statistical analysis`
+
+[Source code](https://github.com/aytajshakarzade/Caspia)
+
+#### [TomorrowProof](https://github.com/aytajshakarzade/TomorrowProof)
+
+A prototype for preliminary building climate screening using historical NASA POWER observations, CSV export and an optional AI copilot. Not a certified engineering assessment.
+
+`Node.js · NASA POWER · Groq · Vite`
+
+[Source code](https://github.com/aytajshakarzade/TomorrowProof)
+
+</details>
+
+<details>
+<summary><img src="assets/folder-work.svg" width="20" alt=""> <b>Data & Software</b></summary>
+
+#### [ReytUp](https://github.com/aytajshakarzade/ReytUp)
+
+Combines OpenStreetMap-based location signals, competitive density, accessibility and scenario analysis in one decision-support workflow.
+
+`Node.js · SQLite · OpenStreetMap · Overpass`
+
+[Source code](https://github.com/aytajshakarzade/ReytUp)
+
+#### [Smart Queue API](https://github.com/aytajshakarzade/smart-queue-api)
+
+A REST API for registering customers, showing queue position, calling the next customer and removing entries.
+
+`Node.js · Express · SQLite`
+
+[Source code](https://github.com/aytajshakarzade/smart-queue-api)
+
+</details>
+
+<details>
+<summary><img src="assets/folder.svg" width="20" alt=""> <b>All repositories</b></summary>
+
+- [ABB](https://github.com/aytajshakarzade/ABB)
+- [Admin-Task](https://github.com/aytajshakarzade/Admin-Task)
+- [Banking-Task](https://github.com/aytajshakarzade/Banking-Task)
+- [Bilet-1](https://github.com/aytajshakarzade/Bilet-1)
+- [Caspia](https://github.com/aytajshakarzade/Caspia)
+- [Code-Task1-Main-](https://github.com/aytajshakarzade/Code-Task1-Main-)
+- [Code-Task1-Practice-](https://github.com/aytajshakarzade/Code-Task1-Practice-)
+- [Code-Task2-Main-](https://github.com/aytajshakarzade/Code-Task2-Main-)
+- [Code-Task3-Main-](https://github.com/aytajshakarzade/Code-Task3-Main-)
+- [Code-Task3-Practice-](https://github.com/aytajshakarzade/Code-Task3-Practice-)
+- [CodeAlpha_Tasks](https://github.com/aytajshakarzade/CodeAlpha_Tasks)
+- [CSS-Card-Task](https://github.com/aytajshakarzade/CSS-Card-Task)
+- [DARX](https://github.com/aytajshakarzade/DARX)
+- [DentoSite](https://github.com/aytajshakarzade/DentoSite)
+- [Details-Page-Task](https://github.com/aytajshakarzade/Details-Page-Task)
+- [EF-Core](https://github.com/aytajshakarzade/EF-Core)
+- [Empty-MVC-App](https://github.com/aytajshakarzade/Empty-MVC-App)
+- [Exam1Pronia](https://github.com/aytajshakarzade/Exam1Pronia)
+- [Exam_2](https://github.com/aytajshakarzade/Exam_2)
+- [Faktura Verify](https://github.com/aytajshakarzade/verifyy)
+- [Final-Exam](https://github.com/aytajshakarzade/Final-Exam)
+- [Fitness](https://github.com/aytajshakarzade/Fitness)
+- [Game-Character-System](https://github.com/aytajshakarzade/Game-Character-System)
+- [Good-Gardener-Great-Gardener](https://github.com/aytajshakarzade/Good-Gardener-Great-Gardener)
+- [holbertonschool-ai4devs](https://github.com/aytajshakarzade/holbertonschool-ai4devs)
+- [Home-Simulation-1](https://github.com/aytajshakarzade/Home-Simulation-1)
+- [Home-Simulation-3](https://github.com/aytajshakarzade/Home-Simulation-3)
+- [Home-Simulation-4](https://github.com/aytajshakarzade/Home-Simulation-4)
+- [Home-Sumilation-2](https://github.com/aytajshakarzade/Home-Sumilation-2)
+- [Inventory-Task](https://github.com/aytajshakarzade/Inventory-Task)
+- [LiquorShop](https://github.com/aytajshakarzade/LiquorShop)
+- [Makeup-brand](https://github.com/aytajshakarzade/Makeup-brand)
+- [Manager-Console-App](https://github.com/aytajshakarzade/Manager-Console-App)
+- [Medicine](https://github.com/aytajshakarzade/Medicine)
+- [Mini-Library-System](https://github.com/aytajshakarzade/Mini-Library-System)
+- [obalifehub](https://github.com/aytajshakarzade/obalifehub)
+- [Personal-Portfolio-MVC-App](https://github.com/aytajshakarzade/Personal-Portfolio-MVC-App)
+- [polo360](https://github.com/aytajshakarzade/polo360)
+- [Pronia-Task](https://github.com/aytajshakarzade/Pronia-Task)
+- [Property](https://github.com/aytajshakarzade/Property)
+- [Property-with-search](https://github.com/aytajshakarzade/Property-with-search)
+- [Pustok](https://github.com/aytajshakarzade/Pustok)
+- [REM-Recreation](https://github.com/aytajshakarzade/REM-Recreation)
+- [ReytUp](https://github.com/aytajshakarzade/ReytUp)
+- [reytupp](https://github.com/aytajshakarzade/reytupp)
+- [Signal Studio](https://github.com/aytajshakarzade/Signal)
+- [Silent_Interview](https://github.com/aytajshakarzade/Silent_Interview)
+- [SilentInterview](https://github.com/aytajshakarzade/SilentInterview-Project)
+- [SilentIntervieww](https://github.com/aytajshakarzade/SilentIntervieww)
+- [Sim4](https://github.com/aytajshakarzade/Sim4)
+- [Smart Queue API](https://github.com/aytajshakarzade/smart-queue-api)
+- [SoilMate](https://github.com/aytajshakarzade/SoilMate-project)
+- [SoilMate-Rover](https://github.com/aytajshakarzade/SoilMate-Rover)
+- [Task_12](https://github.com/aytajshakarzade/Task_12)
+- [Task_3](https://github.com/aytajshakarzade/Task_3)
+- [Task_6](https://github.com/aytajshakarzade/Task_6)
+- [Task_9](https://github.com/aytajshakarzade/Task_9)
+- [Todolist-app](https://github.com/aytajshakarzade/Todolist-app)
+- [TomorrowProof](https://github.com/aytajshakarzade/TomorrowProof)
+- [WebApplication11](https://github.com/aytajshakarzade/WebApplication11)
+- [WebApplication12](https://github.com/aytajshakarzade/WebApplication12)
+- [WebApplication14](https://github.com/aytajshakarzade/WebApplication14)
+- [WebApplication8](https://github.com/aytajshakarzade/WebApplication8)
+- [Zenith-offical-site](https://github.com/aytajshakarzade/Zenith-offical-site)
+
+</details>
+
+</details>
+
+<details>
+<summary><img src="assets/code.svg" width="21" alt=""> <b>Technology toolbox</b></summary>
+
+| Area | Tools & technologies |
+|---|---|
+| Languages | C#, Python, JavaScript, HTML/CSS |
+| Application development | ASP.NET Core, Entity Framework Core, React, Node.js, Express, FastAPI |
+| Data & APIs | PostgreSQL, SQLite, REST APIs |
+| AI & automation | LLM integration, Groq, AI-assisted workflows |
+| Development & deployment | Git, GitHub, Docker, Render |
+
+</details>
+
+<details>
+<summary><img src="assets/folder-work.svg" width="21" alt=""> <b>My Journey</b></summary>
+
+- **Code Academy** — Artificial Intelligence program
+- **SABAH Academy** — Introduction to Entrepreneurship
+- **Agrarian Development Volunteers** — Website Development Team Lead
+- **Industry 4.0 Hackathon 2026** — Faktura Verify project
+- **NASA Space Apps** — Caspia / Urbanova project
+
+</details>
+
+<details>
+<summary><img src="assets/folder-ai.svg" width="21" alt=""> <b>AI Lab</b></summary>
+
+Exploring practical AI and automation through content intelligence, invoice workflows, recruitment tools and climate-data applications.
+
+[Explore the AI Lab in the desktop](https://aytajshakarzade.github.io/aytajshakarzade/#ai)
+
+</details>
+
+<details>
+<summary><img src="assets/terminal.svg" width="21" alt=""> <b>Terminal</b></summary>
+
+```console
+$ whoami
+Aytaj Shakarzade
+$ ls interests/
+ai  software-engineering  product-development
+$ open projects
+```
+
+[Open the interactive terminal](https://aytajshakarzade.github.io/aytajshakarzade/#terminal)
+
+</details>
 
 <div align="center">
-
-<a href="https://github.com/aytajshakarzade?tab=overview"><img src="https://github-readme-activity-graph.vercel.app/graph?username=aytajshakarzade&amp;theme=github-compact&amp;hide_border=true&amp;area=true" width="95%" alt="GitHub public contribution activity graph" /></a>
-
-[Contribution history](https://github.com/aytajshakarzade?tab=overview) · [All repositories](https://github.com/aytajshakarzade?tab=repositories)
-
-</div>
-
----
-
-<div align="center">
-
-### Curious about what's next. Committed to building what's useful.
-
-Open to meaningful collaborations in AI, software development and technology-driven startups.
-
-[Connect on LinkedIn](https://www.linkedin.com/in/aytaj-shakarzade-a29b98353/) · [Explore my GitHub](https://github.com/aytajshakarzade)
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:101827,55:274766,100:6574CD&height=95&section=footer" width="100%" alt="" />
-
+<sub>Made for curious minds. Built around real problems.</sub>
 </div>
