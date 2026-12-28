@@ -54,3 +54,38 @@ body{background:#24282b;display:block}
 .dark-wall #desktop .desktop-icon span{color:#fff;text-shadow:0 1px 4px #152a42,0 1px 3px #152a42;}
 
 .tray-icons{display:flex;align-items:center;gap:5px}.project-top-links{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;justify-content:flex-end}.project-top-links a{background:#edf3fa;border:1px solid #d5e1ef;color:#365b89;padding:6px 9px;border-radius:5px;font-size:11px;font-weight:600;text-decoration:none;white-space:nowrap}.project-top-links a:hover{background:#e2eaf7}.project-head{flex-wrap:wrap}.project-head>div:nth-child(2){flex:1;min-width:135px}@media(max-width:720px){.tray-icons{display:none}.project-top-links{margin-left:0;width:100%;justify-content:flex-start}}
+
+/* Project spotlight and keyboard launcher */
+.project-deck,.finder{color:#253552;background:#f7faffed;backdrop-filter:blur(24px);border:1px solid #fff;border-radius:19px;padding:14px;box-shadow:0 12px 38px #22325224;font-size:13px}
+.project-deck{position:absolute;right:24px;top:24px;width:276px;z-index:3}
+.project-deck header,.project-deck footer,.finder header,.pick,.matches button{display:flex;align-items:center;gap:8px}
+.project-deck header{justify-content:space-between;padding-left:6px}
+.project-deck button,.finder button{background:transparent;border-radius:10px;min-height:32px;min-width:32px}
+.project-deck header button,.finder header button{font-size:21px}
+.project-deck .pick,.matches button{width:100%;padding:12px;text-align:left;gap:12px}
+.project-deck .pick{background:linear-gradient(115deg,#e2eaff,#fae9ed);border-radius:13px;margin:8px 0 12px;min-height:90px}
+.pick img,.matches img{width:42px;height:42px;filter:drop-shadow(0 4px 4px #27335918)}
+.pick span,.matches span{flex:1;font-weight:650;font-size:14px}
+.pick small,.matches small{display:block;font-size:11px;line-height:1.4;font-weight:400;color:#495b78;margin-top:4px}
+.project-deck .random{margin-left:auto;background:#354970;color:white;font-size:12px;padding:0 12px}
+.project-deck footer button:not(.random){background:#fff;font-size:17px}
+.project-deck button:hover,.finder button:hover,.finder button:focus-visible{background:#dde9ff;color:#233858}
+.project-deck .random:hover{background:#586795;color:white}
+.finder{width:min(92vw,475px);max-height:84dvh;overflow:auto}
+.finder::backdrop{background:#18244150;backdrop-filter:blur(4px)}
+.finder input{font:inherit;font-size:16px;flex:1;min-width:0;padding:12px;border:none;background:#fff;border-radius:12px;color:#253552}
+.matches{max-height:54dvh;overflow:auto;padding:6px;margin-top:6px}
+.matches img{width:32px;height:32px}
+.mobile-find{display:none}
+@media(max-width:720px),(max-height:470px){
+ .project-deck{display:none}
+ .mobile-find{display:flex;gap:8px;margin-bottom:10px}
+ .mobile-find button{flex:1;border-radius:10px;background:#e3ecff;padding:10px;font-size:12px}
+ .start-menu{max-height:calc(100% - 62px);overflow:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes deskOpen{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+ .finder[open],.window:not([hidden]),.project-deck,.pick img{animation:deskOpen .2s ease-out}
+ .desktop-icon img,.file img,.pick img{transition:transform .2s ease}
+ .desktop-icon:hover img,.file:hover img,.pick:hover img{transform:translateY(-3px) rotate(-4deg)}
+}
