@@ -147,6 +147,11 @@ function surprise() {
     find('.again').textContent='Play again';
 
   };
+  function cover(card,i){
+    card.className='';
+    card.textContent='✦';
+    card.setAttribute('aria-label','Card '+(i+1));
+  }
   function startRound(){
     clearTimeout(timer);
     first=null;locked=false;pairs=turns=0;
