@@ -7,7 +7,7 @@ window.AYTAJ_PROJECTS = [
     "stack": "Node.js · JavaScript · Groq · REST API",
     "category": "AI & Automation",
     "problem": "AI-assisted content creation, editorial planning and brand consistency.",
-    "demo": "https://signal-hzo6.onrender.com/",
+    "demo": "https://signalstudio.social/",
     "features": [
       "Content Studio",
       "Calendar & Brand Voice",
@@ -124,6 +124,22 @@ window.AYTAJ_PROJECTS = [
       "Position lookup",
       "Next-customer action",
       "REST endpoints"
+    ]
+  },
+  {
+    "name": "Split Reality",
+    "repo": "https://github.com/aytajshakarzade/split-reality-online",
+    "type": "The Caucasus Journey · Team Quadra",
+    "desc": "Two players guide robots through Azerbaijan, Georgia and Türkiye. Each robot has a different ability, so both players must work together to transport the energy core.",
+    "stack": "WebGL 2 · Browser multiplayer",
+    "category": "Games",
+    "problem": "How do you design a puzzle that neither player can solve alone?",
+    "demo": "https://split-reality-online.onrender.com/",
+    "features": [
+      "Two-player co-op",
+      "Linked puzzles",
+      "Energy core transport",
+      "Play on two computers with keyboards"
     ]
   }
 ];
