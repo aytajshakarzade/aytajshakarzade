@@ -1,10 +1,10 @@
 <div align="center">
 
-<a href="https://aytajshakarzade.github.io/aytajshakarzade/"><img src="assets/desktop-live.svg?v=playdesk6" width="100%" alt="Interactive personal desktop: click to launch the workspace"></a>
+<a href="https://aytajshakarzade.github.io/aytajshakarzade/"><img src="assets/desktop-live.svg?v=petarcade8" width="100%" alt="Interactive personal desktop: click to launch the workspace"></a>
 
 <sub><a href="https://aytajshakarzade.github.io/aytajshakarzade/"><b>Open interactive desktop ↗</b></a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#search">Search desktop</a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#games"><b>🎮 Games</b></a></sub>
 
-<sub>🐾 <b>Purr &amp; Pair · Star Trail · Paw Sprint · Moon Garden</b> · Win accessories for your kitten and download sticker PNGs. <a href="https://aytajshakarzade.github.io/aytajshakarzade/#games">Play now ↗</a></sub>
+<sub>🐾 <b>Purr &amp; Pair · Moon Garden</b> · Match cards or grow nine gardens to unlock kitten stickers. <a href="https://aytajshakarzade.github.io/aytajshakarzade/#games">Play now ↗</a></sub>
 
 <sub><a href="https://aytajshakarzade.github.io/aytajshakarzade/#web">Browser</a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#youtube">YouTube</a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#paint">Paint</a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#focus">Focus</a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#notes">Notepad</a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#closet">Kitten wardrobe</a></sub>
 
