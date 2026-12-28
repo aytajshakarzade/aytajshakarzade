@@ -2,7 +2,7 @@
 
 <a href="https://aytajshakarzade.github.io/aytajshakarzade/"><img src="assets/desktop-preview.png" width="100%" alt="Interactive personal desktop: click to launch the workspace"></a>
 
-<sub><a href="https://aytajshakarzade.github.io/aytajshakarzade/"><b>Open interactive desktop ↗</b></a> · Explore the folders below without leaving GitHub.</sub>
+<sub><a href="https://aytajshakarzade.github.io/aytajshakarzade/"><b>Open interactive desktop ↗</b></a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#search">Search desktop</a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#surprise">✧ Surprise me</a></sub>
 
 <table><tr>
 <td align="center" width="12.5%"><a href="https://github.com/aytajshakarzade/aytajshakarzade#project-explorer"><img src="assets/folder.svg" width="39" alt=""><br><sub><b>Projects</b></sub></a></td>
@@ -37,6 +37,10 @@ Baku, Azerbaijan · [LinkedIn](https://www.linkedin.com/in/aytaj-shakarzade-a29b
 
 ### Project explorer
 
+<img src="assets/folder.svg" width="20" alt=""> **Quick access**　·　[Signal Studio](https://aytajshakarzade.github.io/aytajshakarzade/#project/signal)　·　[Split Reality](https://aytajshakarzade.github.io/aytajshakarzade/#project/split-reality-online)　·　[TomorrowProof](https://aytajshakarzade.github.io/aytajshakarzade/#project/tomorrowproof)
+
+<sub>Open a project directly on the desktop. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>⌘</kbd> + <kbd>K</kbd> to search. On mobile, open Start → Search.</sub>
+
 <details open>
 <summary><img src="assets/folder.svg" width="22" alt=""> <b>My Projects</b></summary>
 
@@ -49,7 +53,7 @@ An integrated workspace for content briefs, captions, campaign ideas, a content 
 
 `Node.js · JavaScript · Groq · REST API`
 
-[Source code](https://github.com/aytajshakarzade/Signal) · [Live demo](https://signal-hzo6.onrender.com/)
+[Source code](https://github.com/aytajshakarzade/Signal) · [Live demo](https://signalstudio.social/)
 
 #### [Faktura Verify](https://github.com/aytajshakarzade/verifyy)
 
@@ -120,6 +124,17 @@ A REST API for registering customers, showing queue position, calling the next c
 </details>
 
 <details>
+<summary><img src="assets/folder.svg" width="20" alt=""> <b>Games</b></summary>
+
+#### [Split Reality · The Caucasus Journey](https://aytajshakarzade.github.io/aytajshakarzade/#project/split-reality-online)
+
+Two robots share one mission. Carry an energy core through Azerbaijan, Georgia and Türkiye by combining your abilities with a friend's. Built with Team Quadra at DIGIAGE Baku 2026.
+
+[Source code](https://github.com/aytajshakarzade/split-reality-online) · [Play on two computers](https://split-reality-online.onrender.com/)
+
+</details>
+
+<details>
 <summary><img src="assets/folder.svg" width="20" alt=""> <b>All repositories</b></summary>
 
 - [ABB](https://github.com/aytajshakarzade/ABB)
@@ -172,6 +187,7 @@ A REST API for registering customers, showing queue position, calling the next c
 - [SilentInterview](https://github.com/aytajshakarzade/SilentInterview-Project)
 - [SilentIntervieww](https://github.com/aytajshakarzade/SilentIntervieww)
 - [Sim4](https://github.com/aytajshakarzade/Sim4)
+- [Split Reality](https://github.com/aytajshakarzade/split-reality-online)
 - [Smart Queue API](https://github.com/aytajshakarzade/smart-queue-api)
 - [SoilMate](https://github.com/aytajshakarzade/SoilMate-project)
 - [SoilMate-Rover](https://github.com/aytajshakarzade/SoilMate-Rover)
@@ -232,8 +248,10 @@ $ whoami
 Aytaj Shakarzade
 $ ls interests/
 ai  software-engineering  product-development
-$ open projects
+$ projects
 ```
+
+Try `surprise` to open a random project or `search` to find one by technology.
 
 [Open the interactive terminal](https://aytajshakarzade.github.io/aytajshakarzade/#terminal)
 
