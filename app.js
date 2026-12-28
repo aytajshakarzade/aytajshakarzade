@@ -1,13 +1,14 @@
 'use strict';
 const $=s=>document.querySelector(s), screenEl=$('#screen'), windows=$('#windows');
 const github='https://github.com/aytajshakarzade', linkedin='https://www.linkedin.com/in/aytaj-shakarzade-a29b98353/';
-const apps=[['computer','This PC','pc'],['projects','My Projects','folder'],['about','About Me','doc'],['skills','Tech Stack','code'],['journey','My Journey','folder-work'],['linkedin','LinkedIn','linkedin',linkedin],['github','GitHub','github',github],['ai','AI Lab','folder-ai'],['contact','Contact','mail'],['terminal','Terminal','terminal'],['settings','Settings','settings'],['bin','Recycle Bin','bin']];
+const apps=[['computer','This PC','pc'],['projects','My Projects','folder'],['about','About Me','doc'],['skills','Tech Stack','code'],['journey','My Journey','folder-work'],['linkedin','LinkedIn','linkedin',linkedin],['github','GitHub','github',github],['ai','AI Lab','folder-ai'],['contact','Contact','mail'],['terminal','Terminal','terminal'],['settings','Settings','settings'],['bin','Recycle Bin','bin'],['web','Browser','web'],['notes','Notepad','doc'],['closet','Kitten','kitten']];
 const projects=window.AYTAJ_PROJECTS;const archive=['Pronia-Task','Bilet-1','Exam_2','Pustok','WebApplication12','CSS-Card-Task','Task_6','LiquorShop','Exam1Pronia','Details-Page-Task','WebApplication11','Home-Simulation-4','Task_9','Task_12','SoilMate-Rover','Home-Simulation-3','WebApplication14','Task_3','Admin-Task','EF-Core','Final-Exam','Good-Gardener-Great-Gardener','Home-Simulation-1','Empty-MVC-App','Todolist-app','WebApplication8','Personal-Portfolio-MVC-App','Home-Sumilation-2','Sim4','Code-Task3-Main-','Medicine','SilentIntervieww','Zenith-offical-site','Inventory-Task','Game-Character-System','Banking-Task','reytupp','DentoSite','Code-Task3-Practice-','ABB','Manager-Console-App','Code-Task2-Main-','REM-Recreation','Mini-Library-System','Code-Task1-Practice-','CodeAlpha_Tasks','DARX','polo360','Property','Code-Task1-Main-','Silent_Interview','holbertonschool-ai4devs','obalifehub','Property-with-search','Fitness','Makeup-brand'];
-const img=(i)=>`<img src="assets/${i}.svg" alt="" draggable="false">`;
+const specialIcons={web:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#528ee0"/><path fill="none" stroke="#ecffff" stroke-width="3" d="M6 32h52M12 16q20 9 40 0M12 48q20-9 40 0M32 6C12 7 12 57 32 58C52 57 52 7 32 6Z"/></svg>',kitten:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -14 152 152"><g stroke="#493c58" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><g class="tail"><path d="M88 99Q142 113 130 71" stroke-width="17" fill="none"/><path d="M88 99Q142 113 130 71" stroke="#ffcca0" stroke-width="10" fill="none"/></g><path d="M32 69Q10 115 45 111H90Q115 110 91 65" fill="#fff5e7"/><g class="head"><path d="M16 45Q10 -8 24 6L47 21Q62 17 77 21L100 6Q114 -5 108 44Q120 90 63 88Q5 90 16 45Z" fill="#fff8ec"/><path d="M18 41Q15 -5 25 9L46 23Q41 41 18 41" fill="#ffc395" stroke="none"/><path d="M22 28L22 14L34 23M91 23L102 14L101 30" fill="#ffadb5" stroke="none"/><path d="M27 64h9m51 0h9" stroke="#ffb2ad" stroke-width="8"/><g class="eyes" fill="#493c58"><ellipse cx="42" cy="52" rx="4" ry="6"/><ellipse cx="82" cy="52" rx="4" ry="6"/></g><path d="M53 61q4 7 9 0q5 7 9 0" fill="none"/><path d="M60 57h4l-2 2Z" fill="#493c58"/><path d="M11 56L2 53m10 11L3 67m109-11 9-3m-9 11 9 3"/></g><path d="M32 110q0-21 17-13q5 3 4 13Zm37 0q0-21 17-13q5 3 4 13Z" fill="#fff8ec"/></g></svg>'};
+const img=(i)=>specialIcons[i]?'<img alt="" draggable="false" src="data:image/svg+xml,'+encodeURIComponent(specialIcons[i])+'">':`<img src="assets/${i}.svg" alt="" draggable="false">`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const desktopIcon=([id,label,icon,url])=>url?`<a class="desktop-icon" href="${url}" target="_blank" rel="noopener noreferrer">${img(icon)}<span>${label}</span></a>`:`<button class="desktop-icon" data-launch="${id}" title="Open ${label}">${img(icon)}<span>${label}</span></button>`;
-$('#desktop').innerHTML=apps.map(desktopIcon).join('');$('#start-apps').innerHTML=apps.slice(0,11).map(desktopIcon).join('');
-$('#pinned').innerHTML=['projects','computer','terminal','github','linkedin'].map(id=>{const a=apps.find(x=>x[0]===id);return a[3]?`<a class="task-btn" href="${a[3]}" target="_blank" rel="noopener noreferrer" title="${a[1]}">${img(a[2])}</a>`:`<button class="task-btn" data-launch="${id}" data-task="${id}" title="${a[1]}" aria-label="${a[1]}">${img(a[2])}</button>`}).join('');
+$('#desktop').innerHTML=apps.map(desktopIcon).join('');$('#start-apps').innerHTML=[...apps.slice(12),...apps.slice(0,11)].map(desktopIcon).join('');
+$('#pinned').innerHTML=['web','projects','notes','closet','terminal','computer','github','linkedin'].map(id=>{const a=apps.find(x=>x[0]===id);return a[3]?`<a class="task-btn" href="${a[3]}" target="_blank" rel="noopener noreferrer" title="${a[1]}">${img(a[2])}</a>`:`<button class="task-btn" data-launch="${id}" data-task="${id}" title="${a[1]}" aria-label="${a[1]}">${img(a[2])}</button>`}).join('');
 $('#keyrows').innerHTML=[['Esc','F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12','PrtSc','Del'],['~','1','2','3','4','5','6','7','8','9','0','-','=','Backspace'],['Tab','Q','W','E','R','T','Y','U','I','O','P','[',']'],['Ctrl','A','S','D','F','G','H','J','K','L','Enter']].map(row=>`<div class="keyrow">${row.map(k=>`<i class="key">${k}</i>`).join('')}</div>`).join('');
 let z=20;const state=new Map();
 function file(label,icon,route,sub=''){return `<button class="file" data-route="${esc(route)}">${img(icon)}<span>${esc(label)}</span>${sub?`<small>${esc(sub)}</small>`:''}</button>`}
@@ -17,7 +18,8 @@ function folders(items){return `<div class="folder-view">${items.join('')}</div>
 const categories=['AI & Automation','Climate & AgriTech','Data & Software','Games'];const folderIcon=c=>c==='Games'?'folder':c===categories[0]?'folder-ai':c===categories[1]?'folder-climate':'folder-work';const featured=()=>projects.map((p,i)=>file(p.name,folderIcon(p.category),`project:${i}`));
 function view(route,q=''){
  const query=q.toLowerCase().trim();let items, path, html;
- if(route==='computer'){path='This PC';items=apps.filter(a=>a[0]!=='computer').map(a=>a[3]?ext(a[1],a[2],a[3]):file(a[1],a[2],a[0]));}
+ if(['web','notes','closet'].includes(route)){path=apps.find(a=>a[0]===route)[1];html=pcView(route)}
+ else if(route==='computer'){path='This PC';items=apps.filter(a=>a[0]!=='computer').map(a=>a[3]?ext(a[1],a[2],a[3]):file(a[1],a[2],a[0]));}
  else if(route==='projects'){path='This PC  ›  My Projects';items=[...categories.map((c,i)=>file(c,folderIcon(c),`category:${i}`,`${projects.filter(p=>p.category===c).length} projects`)),file('All repositories','folder','archive',`${archive.length+projects.length} repositories`),...featured()];if(query)items=projects.map((p,i)=>({p,i})).filter(({p})=>Object.values(p).join(' ').toLowerCase().includes(query)).map(({p,i})=>file(p.name,'folder',`project:${i}`)).concat(archive.filter(n=>n.toLowerCase().includes(query)).map(n=>ext(n,'code',`${github}/${encodeURIComponent(n)}`)));}
  else if(route.startsWith('category:')){const c=categories[Number(route.split(':')[1])];path='This PC  ›  My Projects  ›  '+c;items=projects.map((p,i)=>({p,i})).filter(({p})=>p.category===c&&Object.values(p).join(' ').toLowerCase().includes(query)).map(({p,i})=>file(p.name,folderIcon(c),`project:${i}`));}
  else if(route==='archive'){path='This PC  ›  My Projects  ›  All repositories';items=[...projects.map(p=>({name:p.name,url:p.repo})),...archive.map(n=>({name:n,url:`${github}/${encodeURIComponent(n)}`}))].filter(n=>n.name.toLowerCase().includes(query)).sort((a,b)=>a.name.localeCompare(b.name)).map(n=>ext(n.name,'code',n.url));}
@@ -51,7 +53,7 @@ function clock(){const now=new Date();$('#time').textContent=new Intl.DateTimeFo
 function setWallpaper(key){const walls={aurora:'',lake:'url(assets/wallpaper.jpg) center/cover no-repeat',blue:'linear-gradient(145deg,#c6d9eb,#8ba8d0)',peach:'linear-gradient(145deg,#fff2dc,#e5b5bf)'};if(!(key in walls))key='aurora';$('.wallpaper').style.background=walls[key];screenEl.classList.toggle('dark-wall',key==='lake');try{localStorage.setItem('desktop-wallpaper',key)}catch(e){}}try{setWallpaper(localStorage.getItem('desktop-wallpaper')||'aurora')}catch(e){}
 
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!finder.open&&!$('#pair-game')){if(!$('#start').hidden){$('#start').hidden=true;return}const visible=[...state.values()].map(s=>s.w).filter(w=>!w.hidden).sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex));if(visible[0])visible[0].hidden=true;}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!finder.open&&!$('#pair-game')&&!document.fullscreenElement){if(!$('#start').hidden){$('#start').hidden=true;return}const visible=[...state.values()].map(s=>s.w).filter(w=>!w.hidden).sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex));if(visible[0])visible[0].hidden=true;}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#start, #start-btn'))$('#start').hidden=true;});
 
 /* Desktop shortcuts share the same routes as the project explorer. */
@@ -125,21 +127,22 @@ function surprise() {
   document.body.append(game);
   const find=s=>game.querySelector(s);
   const board=find('.tiles'), hint=find('.hint'), prize=find('.prize');
-  const faces=[['folder','Folder'],['terminal','Terminal'],['mail','Mail'],['pc','Computer']];
+  const faces=[['folder','Folder'],['terminal','Terminal'],['mail','Mail'],['pc','Computer'],['settings','Gear'],['folder-climate','Green folder']];
+  let goal=4;
   let first, locked, pairs, turns, timer, reward;
-  const update=()=>find('.stats').textContent=pairs+' / 4 pairs · '+turns+' moves';
+  const update=()=>find('.stats').textContent=pairs+' / '+goal+' pairs · '+turns+' moves';
   const finish=()=>{
     let best=turns;
     try {
-      best=Math.min(turns,Number(localStorage.getItem('pair-best'))||turns);
-      localStorage.setItem('pair-best',String(best));
+      best=Math.min(turns,Number(localStorage.getItem('pair-best-'+goal))||turns);
+      localStorage.setItem('pair-best-'+goal,String(best));
     } catch {}
     hint.textContent='Purrfect! '+turns+' moves · Best on this device: '+best;
     board.hidden=true;
     board.style.display='none';
     prize.hidden=false;
-    prize.innerHTML=img(reward.icon)+'<h3>'+esc(reward.title)+'</h3><button>Open my surprise ↗</button>';
-    prize.querySelector('button').onclick=openPrize;
+    award(prize);
+    prize.querySelector('.project-prize').onclick=openPrize;
     prize.querySelector('button').focus();
     find('.again').textContent='Play again';
     find('.skip').hidden=true;
@@ -159,11 +162,12 @@ function surprise() {
     first=null;locked=false;pairs=turns=0;
     const choices=shortcuts.filter(p=>p.route!==state.get('projects')?.route);
     reward=choices[Math.floor(Math.random()*choices.length)];
-    hint.textContent='Find 4 matching pairs to unlock a mystery project.';
+    goal=4+Math.min(2,Math.floor(wins/2));
+    hint.textContent='Match '+goal+' pairs to win '+looks[1+wins%5][0]+' and a PNG sticker.';
     board.hidden=false;board.style.display='grid';board.replaceChildren();
     prize.hidden=true;find('.skip').hidden=false;find('.again').textContent='Shuffle';
     update();
-    const cards=[0,1,2,3,0,1,2,3];
+    const cards=Array.from({length:goal*2},(_,i)=>i%goal);
     for(let i=cards.length-1;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));
       [cards[i],cards[j]]=[cards[j],cards[i]];
@@ -181,8 +185,8 @@ function surprise() {
         if(face===other.face){
           pairs++;
           for(const tile of [card,other.card]){tile.className='hit';tile.disabled=true}
-          hint.textContent=['','One pair! Three to go.','Halfway there!','Just one pair left…','Mystery unlocked!'][pairs];
-          if(pairs===4){locked=true;timer=setTimeout(finish,540)}
+          hint.textContent=goal===pairs?'Prize unlocked!':(goal-pairs)+' more to go!';
+          if(pairs===goal){locked=true;timer=setTimeout(finish,540)}
         }else{
           locked=true;hint.textContent='Remember those two. Try another pair!';
           timer=setTimeout(()=>{cover(card,i);cover(other.card,other.i);locked=false},850);
@@ -268,4 +272,138 @@ function openBookmark(){
   if(item)launchRoute(item.route);
 }
 window.addEventListener('hashchange',openBookmark);
+'use strict';
+// Pet state stays on this device. Each win unlocks a wearable PNG sticker.
+const catBody=`<g stroke="#493c58" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<g class="tail"><path d="M88 99Q142 113 130 71" stroke-width="17" fill="none"/><path d="M88 99Q142 113 130 71" stroke="#ffcca0" stroke-width="10" fill="none"/></g>
+<path d="M32 69Q10 115 45 111H90Q115 110 91 65" fill="#fff5e7"/>
+<g class="head"><path d="M16 45Q10 -8 24 6L47 21Q62 17 77 21L100 6Q114 -5 108 44Q120 90 63 88Q5 90 16 45Z" fill="#fff8ec"/>
+<path d="M18 41Q15 -5 25 9L46 23Q41 41 18 41" fill="#ffc395" stroke="none"/>
+<path d="M22 28L22 14L34 23M91 23L102 14L101 30" fill="#ffadb5" stroke="none"/>
+<path d="M27 64h9m51 0h9" stroke="#ffb2ad" stroke-width="8"/>
+<g class="eyes" fill="#493c58"><ellipse cx="42" cy="52" rx="4" ry="6"/><ellipse cx="82" cy="52" rx="4" ry="6"/></g>
+<path d="M53 61q4 7 9 0q5 7 9 0" fill="none"/><path d="M60 57h4l-2 2Z" fill="#493c58"/>
+<path d="M11 56L2 53m10 11L3 67m109-11 9-3m-9 11 9 3"/></g>
+<path d="M32 110q0-21 17-13q5 3 4 13Zm37 0q0-21 17-13q5 3 4 13Z" fill="#fff8ec"/></g>`;
+const looks=[
+ ['Classic',''],
+ ['Cherry bow','<path d="M37 19Q10 -7 15 23T37 27Q65 46 59 18T37 19" fill="#ff8fa8"/><circle cx="37" cy="23" r="7" fill="#ffdbca"/>'],
+ ['Honey crown','<path d="M42 20L35 -6L51 4L62 -15L74 4L91 -6L82 20Z" fill="#ffcf54"/><circle cx="62" cy="10" r="4" fill="#ff779d"/>'],
+ ['Mint headphones','<path d="M9 52Q2 -41 93 2Q115 9 115 52" fill="none" stroke-width="8"/><rect x="1" y="36" width="19" height="35" rx="9" fill="#8ce0cd"/><rect x="104" y="36" width="19" height="35" rx="9" fill="#8ce0cd"/>'],
+ ['Berry beret','<path d="M37 17Q-3 8 35 -8Q67 -18 89 9L87 18Z" fill="#ce81e7"/><path d="M51 -9L48 -16"/>'],
+ ['Star shades','<path d="M17 42H107M21 42Q23 80 59 56V42ZM65 42V56Q101 78 103 42Z" fill="#595084"/><path d="M32 51h9m-4-4v9m41-5h9m-4-4v9" stroke="#ffe6a2"/>']
+];
+function readLocal(k){try{return localStorage.getItem(k)||''}catch{return ''}}
+function writeLocal(k,v){try{localStorage.setItem(k,String(v));return true}catch{return false}}
+let wins=Math.max(0,parseInt(readLocal('purr-wins'))||0), outfit=Math.min(wins,looks.length-1,Math.max(0,parseInt(readLocal('purr-look'))||0));
+function kitten(i=outfit){
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-11 -30 165 165" aria-hidden="true">'+catBody.replace('</g>\n<path d="M32 110',looks[i][1]+'</g>\n<path d="M32 110')+'</svg>';
+}
+function saveKitten(i,btn){
+  const image=new Image();
+  image.onload=()=>{
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
+    canvas.getContext('2d').drawImage(image,0,0);
+    const a=document.createElement('a');a.href=canvas.toDataURL('image/png');
+    a.download='Purr-'+looks[i][0].replaceAll(' ','-')+'.png';a.click();
+    btn.textContent='Download again';
+  };
+  image.onerror=()=>btn.textContent='Try again';
+  image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(kitten(i));
+}
+let pet,petTimer,reactTimer,mood=-1;
+const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+function dress(i){
+  if(!looks[i]||i>wins)return;
+  outfit=i;writeLocal('purr-look',i);
+  pet.querySelector('span').innerHTML=kitten();
+  for(const [id,s] of state)if(s.route==='closet')render(id,'closet');
+}
+function walk(){
+  clearTimeout(petTimer);
+  if(!pet||pet.hidden||quiet.matches||document.hidden)return;
+  const room=Math.max(0,screenEl.clientWidth-pet.offsetWidth-10);
+  const start=Math.min(room*.55,screenEl.clientWidth>720?214:12);
+  const x=start+Math.random()*(room-start);
+  const duration=Math.max(1.4,Math.abs(x-pet.offsetLeft)/85);
+  pet.style.transitionDuration=duration+'s';
+  pet.style.left=x+'px';
+  pet.classList.add('moving');
+  petTimer=setTimeout(()=>{pet.classList.remove('moving');petTimer=setTimeout(walk,2800)},duration*1000);
+}
+function react(){
+  clearTimeout(reactTimer);clearTimeout(petTimer);
+  pet.style.left=pet.offsetLeft+'px';pet.style.transitionDuration='0s';
+  mood=(mood+1)%5;
+  const moods=['♡  ♡  ♡','Mrrrp!','Z z z','✦  ✧  ✦','Meow!'];
+  pet.className='mood'+mood;
+  pet.querySelector('b').textContent=moods[mood];
+  reactTimer=setTimeout(()=>{pet.className='';pet.querySelector('b').textContent='';walk()},1800);
+}
+function setupPet(){
+  pet=document.createElement('button');pet.id='purr';
+  pet.setAttribute('aria-label','Pet the kitten');pet.title='Pet me! Double-click for my wardrobe';
+  pet.innerHTML='<span>'+kitten()+'</span><b></b>';
+  screenEl.append(pet);pet.onclick=react;pet.ondblclick=()=>launchRoute('closet');
+  pet.hidden=readLocal('purr-hidden')==='yes';
+  petTimer=setTimeout(walk,1800);
+  document.addEventListener('visibilitychange',walk);
+  window.addEventListener('resize',()=>{pet.style.transitionDuration='0s';pet.style.left='56%';walk()});
+  quiet.addEventListener('change',()=>{pet.style.transitionDuration='0s';pet.classList.remove('moving');walk()});
+}
+function wardrobe(){
+  return doc('Kitten wardrobe',`<p>Win a round of Purr &amp; Pair to collect a new look. Wear it here or save your kitten as a transparent PNG.</p>
+    <div class="tools"><button data-playcat>Play Purr &amp; Pair</button><button data-hidecat>${pet.hidden?'Show kitten':'Hide kitten'}</button></div>
+    <div class="looks">${looks.map(([label],i)=>`<div>${kitten(i)}<strong>${label}</strong>${i<=wins?`<button data-dress="${i}">${i===outfit?'Wearing ✓':'Wear'}</button><button data-savecat="${i}">Save PNG</button>`:`<small>Unlock at win ${i}</small>`}</div>`).join('')}</div>`);
+}
+function award(prize){
+  wins++;writeLocal('purr-wins',wins);
+  const i=1+(wins-1)%(looks.length-1);
+  dress(i);
+  prize.innerHTML=kitten(i)+'<h3>'+(wins<looks.length?'Unlocked! ':'Equipped! ')+looks[i][0]+'</h3><p>Now on your desktop kitten · '+Math.min(wins,looks.length-1)+' / 5 looks</p><div class="tools"><button data-savecat="'+i+'">Save sticker PNG</button><button class="wear">See kitten</button><button class="project-prize">Mystery project ↗</button></div>';
+  prize.querySelector('.wear').onclick=()=>{prize.closest('dialog').close();pet.hidden=false;writeLocal('purr-hidden','no');$('#show-desktop').click();react()};
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-savecat'))saveKitten(Number(b.dataset.savecat),b);
+  if(b.hasAttribute('data-dress')){dress(Number(b.dataset.dress));react()}
+  if(b.hasAttribute('data-playcat'))surprise();
+  if(b.hasAttribute('data-hidecat')){pet.hidden=!pet.hidden;writeLocal('purr-hidden',pet.hidden?'yes':'no');dress(outfit);walk()}
+});
+
+
+let scratch=readLocal('purr-note');
+function pcView(route){
+  if(route==='closet')return wardrobe();
+  if(route==='notes')return doc('Notepad','<textarea class="scratch" aria-label="Notepad" placeholder="Write a note…" maxlength="100000">'+esc(scratch)+'</textarea><div class="tools"><small>Local to this browser</small><button data-export>Save .txt</button></div>');
+  return doc('Web browser',`<form class="webbar" action="https://www.google.com/search" method="get" target="_blank" rel="noopener noreferrer">
+    <input aria-label="Google search or website address" type="search" name="q" required placeholder="Search Google or enter a website" autocomplete="off"><button>Go ↗</button></form>
+    <p>Websites open in a new browser tab.</p>
+    <div class="tools">${[['Google','https://www.google.com/'],['Maps','https://maps.google.com/'],['YouTube','https://www.youtube.com/'],['Gmail','https://mail.google.com/'],['Signal Studio','https://signalstudio.social/']].map(([name,url])=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${name} ↗</a>`).join('')}</div>`);
+}
+document.addEventListener('submit',e=>{
+  if(!e.target.matches('.webbar'))return;
+  const s=e.target.elements.q.value.trim();
+  if(!s){e.preventDefault();return}
+  if(/^(?:https?:\/\/)?(?:[\w-]+\.)+[a-z]{2,}(?::\d+)?(?:[/?#][^\s]*)?$/i.test(s)){
+    e.preventDefault();window.open(/^https?:/i.test(s)?s:'https://'+s,'_blank','noopener,noreferrer');
+  }
+});
+document.addEventListener('input',e=>{
+  if(!e.target.matches('.scratch'))return;
+  scratch=e.target.value;
+  e.target.nextElementSibling.querySelector('small').textContent=writeLocal('purr-note',scratch)?'Saved in this browser':'In memory only';
+  document.querySelectorAll('.scratch').forEach(t=>{if(t!==e.target)t.value=scratch});
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('[data-export]'))return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([scratch],{type:'text/plain;charset=utf-8'}));a.download='Notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+});
+if(document.fullscreenEnabled){
+  const full=document.createElement('button');full.textContent='⛶';full.title='Toggle fullscreen';full.setAttribute('aria-label',full.title);
+  full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.title='Fullscreen unavailable'}};
+  $('.tray').prepend(full);
+}
+
+setupPet();
 openBookmark();
