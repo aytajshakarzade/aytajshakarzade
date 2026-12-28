@@ -1,9 +1,9 @@
 'use strict';
 const $=s=>document.querySelector(s), screenEl=$('#screen'), windows=$('#windows');
 const github='https://github.com/aytajshakarzade', linkedin='https://www.linkedin.com/in/aytaj-shakarzade-a29b98353/';
-const apps=[['computer','This PC','pc'],['projects','My Projects','folder'],['about','About Me','doc'],['skills','Tech Stack','code'],['journey','My Journey','folder-work'],['linkedin','LinkedIn','linkedin',linkedin],['github','GitHub','github',github],['ai','AI Lab','folder-ai'],['contact','Contact','mail'],['terminal','Terminal','terminal'],['settings','Settings','settings'],['bin','Recycle Bin','bin'],['web','Browser','web'],['notes','Notepad','doc'],['closet','Kitten','kitten'],['games','Games','pad']];
+const apps=[['computer','This PC','pc'],['projects','My Projects','folder'],['about','About Me','doc'],['skills','Tech Stack','code'],['journey','My Journey','folder-work'],['linkedin','LinkedIn','linkedin',linkedin],['github','GitHub','github',github],['ai','AI Lab','folder-ai'],['contact','Contact','mail'],['terminal','Terminal','terminal'],['settings','Settings','settings'],['bin','Recycle Bin','bin'],['web','Browser','web'],['notes','Notepad','doc'],['closet','Kitten','kitten'],['games','Games','pad'],['paint','Paint','paint'],['focus','Focus','focus']];
 const projects=window.AYTAJ_PROJECTS;const archive=['Pronia-Task','Bilet-1','Exam_2','Pustok','WebApplication12','CSS-Card-Task','Task_6','LiquorShop','Exam1Pronia','Details-Page-Task','WebApplication11','Home-Simulation-4','Task_9','Task_12','SoilMate-Rover','Home-Simulation-3','WebApplication14','Task_3','Admin-Task','EF-Core','Final-Exam','Good-Gardener-Great-Gardener','Home-Simulation-1','Empty-MVC-App','Todolist-app','WebApplication8','Personal-Portfolio-MVC-App','Home-Sumilation-2','Sim4','Code-Task3-Main-','Medicine','SilentIntervieww','Zenith-offical-site','Inventory-Task','Game-Character-System','Banking-Task','reytupp','DentoSite','Code-Task3-Practice-','ABB','Manager-Console-App','Code-Task2-Main-','REM-Recreation','Mini-Library-System','Code-Task1-Practice-','CodeAlpha_Tasks','DARX','polo360','Property','Code-Task1-Main-','Silent_Interview','holbertonschool-ai4devs','obalifehub','Property-with-search','Fitness','Makeup-brand'];
-const specialIcons={pad:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M11 18Q16 11 29 16H35Q48 11 53 18L61 43Q63 59 49 51L41 43H23L15 51Q1 59 3 43Z" fill="#9984e3" stroke="#554692" stroke-width="2"/><path stroke="white" stroke-width="5" stroke-linecap="round" d="M14 29h12m-6-6v12"/><circle cx="41" cy="32" r="4" fill="#ffe191"/><circle cx="49" cy="25" r="4" fill="#ffb2c1"/></svg>',web:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#528ee0"/><path fill="none" stroke="#ecffff" stroke-width="3" d="M6 32h52M12 16q20 9 40 0M12 48q20-9 40 0M32 6C12 7 12 57 32 58C52 57 52 7 32 6Z"/></svg>',kitten:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -14 152 152"><g stroke="#493c58" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><g class="tail"><path d="M88 99Q142 113 130 71" stroke-width="17" fill="none"/><path d="M88 99Q142 113 130 71" stroke="#ffcca0" stroke-width="10" fill="none"/></g><path d="M32 69Q10 115 45 111H90Q115 110 91 65" fill="#fff5e7"/><g class="head"><path d="M16 45Q10 -8 24 6L47 21Q62 17 77 21L100 6Q114 -5 108 44Q120 90 63 88Q5 90 16 45Z" fill="#fff8ec"/><path d="M18 41Q15 -5 25 9L46 23Q41 41 18 41" fill="#ffc395" stroke="none"/><path d="M22 28L22 14L34 23M91 23L102 14L101 30" fill="#ffadb5" stroke="none"/><path d="M27 64h9m51 0h9" stroke="#ffb2ad" stroke-width="8"/><g class="eyes" fill="#493c58"><ellipse cx="42" cy="52" rx="4" ry="6"/><ellipse cx="82" cy="52" rx="4" ry="6"/></g><path d="M53 61q4 7 9 0q5 7 9 0" fill="none"/><path d="M60 57h4l-2 2Z" fill="#493c58"/><path d="M11 56L2 53m10 11L3 67m109-11 9-3m-9 11 9 3"/></g><path d="M32 110q0-21 17-13q5 3 4 13Zm37 0q0-21 17-13q5 3 4 13Z" fill="#fff8ec"/></g></svg>'};
+const specialIcons={...{"focus":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect x=\"8\" y=\"9\" width=\"48\" height=\"48\" rx=\"15\" fill=\"#6bc3b0\"/><circle cx=\"32\" cy=\"33\" r=\"18\" fill=\"#edfffa\"/><path d=\"M32 20v14l9 5\" stroke=\"#3a6273\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/></svg>","paint":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"#ffcd84\" stroke=\"#d28b59\" stroke-width=\"2\" d=\"M37 6C2 0-7 54 27 58Q40 59 37 49Q32 37 49 38C67 40 62 9 37 6Z\"/><circle cx=\"20\" cy=\"24\" r=\"6\" fill=\"#f3869a\"/><circle cx=\"34\" cy=\"16\" r=\"6\" fill=\"#fff5db\"/><circle cx=\"48\" cy=\"26\" r=\"6\" fill=\"#887ade\"/><circle cx=\"18\" cy=\"41\" r=\"6\" fill=\"#5bbfa7\"/></svg>"},pad:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M11 18Q16 11 29 16H35Q48 11 53 18L61 43Q63 59 49 51L41 43H23L15 51Q1 59 3 43Z" fill="#9984e3" stroke="#554692" stroke-width="2"/><path stroke="white" stroke-width="5" stroke-linecap="round" d="M14 29h12m-6-6v12"/><circle cx="41" cy="32" r="4" fill="#ffe191"/><circle cx="49" cy="25" r="4" fill="#ffb2c1"/></svg>',web:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#528ee0"/><path fill="none" stroke="#ecffff" stroke-width="3" d="M6 32h52M12 16q20 9 40 0M12 48q20-9 40 0M32 6C12 7 12 57 32 58C52 57 52 7 32 6Z"/></svg>',kitten:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -14 152 152"><g stroke="#493c58" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><g class="tail"><path d="M88 99Q142 113 130 71" stroke-width="17" fill="none"/><path d="M88 99Q142 113 130 71" stroke="#ffcca0" stroke-width="10" fill="none"/></g><path d="M32 69Q10 115 45 111H90Q115 110 91 65" fill="#fff5e7"/><g class="head"><path d="M16 45Q10 -8 24 6L47 21Q62 17 77 21L100 6Q114 -5 108 44Q120 90 63 88Q5 90 16 45Z" fill="#fff8ec"/><path d="M18 41Q15 -5 25 9L46 23Q41 41 18 41" fill="#ffc395" stroke="none"/><path d="M22 28L22 14L34 23M91 23L102 14L101 30" fill="#ffadb5" stroke="none"/><path d="M27 64h9m51 0h9" stroke="#ffb2ad" stroke-width="8"/><g class="eyes" fill="#493c58"><ellipse cx="42" cy="52" rx="4" ry="6"/><ellipse cx="82" cy="52" rx="4" ry="6"/></g><path d="M53 61q4 7 9 0q5 7 9 0" fill="none"/><path d="M60 57h4l-2 2Z" fill="#493c58"/><path d="M11 56L2 53m10 11L3 67m109-11 9-3m-9 11 9 3"/></g><path d="M32 110q0-21 17-13q5 3 4 13Zm37 0q0-21 17-13q5 3 4 13Z" fill="#fff8ec"/></g></svg>'};
 const img=(i)=>specialIcons[i]?'<img alt="" draggable="false" src="data:image/svg+xml,'+encodeURIComponent(specialIcons[i])+'">':`<img src="assets/${i}.svg" alt="" draggable="false">`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const desktopIcon=([id,label,icon,url])=>url?`<a class="desktop-icon" href="${url}" target="_blank" rel="noopener noreferrer">${img(icon)}<span>${label}</span></a>`:`<button class="desktop-icon" data-launch="${id}" title="Open ${label}">${img(icon)}<span>${label}</span></button>`;
@@ -18,7 +18,7 @@ function folders(items){return `<div class="folder-view">${items.join('')}</div>
 const categories=['AI & Automation','Climate & AgriTech','Data & Software','Games'];const folderIcon=c=>c==='Games'?'folder':c===categories[0]?'folder-ai':c===categories[1]?'folder-climate':'folder-work';const featured=()=>projects.map((p,i)=>file(p.name,folderIcon(p.category),`project:${i}`));
 function view(route,q=''){
  const query=q.toLowerCase().trim();let items, path, html;
- if(['web','notes','closet','games'].includes(route)){path=apps.find(a=>a[0]===route)[1];html=pcView(route)}
+ if(['web','notes','closet','games','paint','focus'].includes(route)){path=apps.find(a=>a[0]===route)[1];html=pcView(route)}
  else if(route==='computer'){path='This PC';items=apps.filter(a=>a[0]!=='computer').map(a=>a[3]?ext(a[1],a[2],a[3]):file(a[1],a[2],a[0]));}
  else if(route==='projects'){path='This PC  ›  My Projects';items=[...categories.map((c,i)=>file(c,folderIcon(c),`category:${i}`,`${projects.filter(p=>p.category===c).length} projects`)),file('All repositories','folder','archive',`${archive.length+projects.length} repositories`),...featured()];if(query)items=projects.map((p,i)=>({p,i})).filter(({p})=>Object.values(p).join(' ').toLowerCase().includes(query)).map(({p,i})=>file(p.name,'folder',`project:${i}`)).concat(archive.filter(n=>n.toLowerCase().includes(query)).map(n=>ext(n,'code',`${github}/${encodeURIComponent(n)}`)));}
  else if(route.startsWith('category:')){const c=categories[Number(route.split(':')[1])];path='This PC  ›  My Projects  ›  '+c;items=projects.map((p,i)=>({p,i})).filter(({p})=>p.category===c&&Object.values(p).join(' ').toLowerCase().includes(query)).map(({p,i})=>file(p.name,folderIcon(c),`project:${i}`));}
@@ -44,13 +44,13 @@ function updateTask(id,active){let t=document.querySelector(`[data-task="${id}"]
 function show(id,route=id){$('#start').hidden=true;let w=state.get(id)?.w;if(!w){const a=apps.find(x=>x[0]===id)||['computer','File Explorer','folder'];w=document.createElement('section');w.className='window';w.dataset.app=id;w.setAttribute('aria-label',a[1]);w.innerHTML=`<div class="win-title">${img(a[2])}<span>${a[1]}</span><div class="win-controls"><button data-action="min" aria-label="Minimize">−</button><button data-action="max" aria-label="Maximize">□</button><button data-action="close" aria-label="Close">×</button></div></div><div class="toolbar"><button data-action="back" aria-label="Back">←</button><button data-action="home" aria-label="Home">⌂</button><div class="address"></div><input class="search-box" placeholder="Search" aria-label="Search files"></div><div class="win-main"><aside class="side">${['computer','projects','about','skills','journey','ai','contact'].map(s=>{const a=apps.find(x=>x[0]===s);return `<button data-route="${s}">${img(a[2])}${a[1]}</button>`}).join('')}</aside><div class="content" tabindex="-1"></div></div><div class="statusbar"></div>`;windows.append(w);state.set(id,{w,route,history:[]});w.addEventListener('pointerdown',()=>front(w));const bar=w.querySelector('.win-title');bar.addEventListener('pointerdown',e=>{if(e.target.closest('button')||w.classList.contains('max')||innerWidth<=720)return;e.preventDefault();bar.setPointerCapture(e.pointerId);let sx=e.clientX,sy=e.clientY,l=w.offsetLeft,t=w.offsetTop;bar.onpointermove=ev=>{w.style.left=Math.max(0,Math.min(screenEl.clientWidth-w.offsetWidth,l+ev.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(screenEl.clientHeight-w.offsetHeight-46,t+ev.clientY-sy))+'px'};bar.onpointerup=bar.onpointercancel=()=>{bar.onpointermove=null;bar.onpointerup=null;bar.onpointercancel=null}});bar.addEventListener('dblclick',e=>{if(!e.target.closest('button'))w.classList.toggle('max')});w.querySelector('.search-box').addEventListener('input',e=>render(id,state.get(id).route,e.target.value));}
  const wasHidden=w.hidden;w.hidden=false;front(w);updateTask(id,true);if(!w.querySelector('.content').innerHTML)navigate(id,state.get(id).route||route,false);return w;
 }
-function render(id,route,q=''){const {w}=state.get(id), v=view(route,q);w.querySelector('.address').textContent=v.path;w.querySelector('.content').innerHTML=v.html;w.querySelector('.content').scrollTop=0;if(route==='web')showPage(w.querySelector('.miniweb'),'home');w.querySelector('.statusbar').textContent=v.count;w.querySelector('.search-box').hidden=!(['projects','archive'].includes(route)||route.startsWith('category:'));w.querySelectorAll('.side button').forEach(b=>b.classList.toggle('active',b.dataset.route===route));}
+function render(id,route,q=''){const {w}=state.get(id), v=view(route,q);w.querySelector('.address').textContent=v.path;w.querySelector('.content').innerHTML=v.html;w.querySelector('.content').scrollTop=0;if(route==='web')showPage(w.querySelector('.miniweb'),'home');if(route==='paint')initPaint(w);if(route==='focus')initFocus(w);w.querySelector('.statusbar').textContent=v.count;w.querySelector('.search-box').hidden=!(['projects','archive'].includes(route)||route.startsWith('category:'));w.querySelectorAll('.side button').forEach(b=>b.classList.toggle('active',b.dataset.route===route));}
 function navigate(id,route,record=true){const s=state.get(id);if(record&&route!==s.route)s.history.push(s.route);s.route=route;s.w.querySelector('.search-box').value='';render(id,route);}
 document.addEventListener('click',e=>{const target=e.target.closest('button');if(!target)return;const launch=target.dataset.launch;if(target.matches('.task-search')){openFinder();return}if(launch){if(target.dataset.task&&state.get(launch)&&!state.get(launch).w.hidden){const w=state.get(launch).w;if(w.style.zIndex==z){w.hidden=true;return}front(w);return}const w=show(launch);return}const w=target.closest('.window');if(w){const id=w.dataset.app,s=state.get(id);if(target.dataset.route)navigate(id,target.dataset.route);else if(target.dataset.action==='close'){w.remove();state.delete(id);updateTask(id,false)}else if(target.dataset.action==='min')w.hidden=true;else if(target.dataset.action==='max')w.classList.toggle('max');else if(target.dataset.action==='back'){if(s.history.length)navigate(id,s.history.pop(),false)}else if(target.dataset.action==='home')navigate(id,'computer');else if(target.dataset.wall){setWallpaper(target.dataset.wall)}}});
 $('#start-btn').onclick=()=>{$('#start').hidden=!$('#start').hidden};$('#sleep').onclick=()=>$('#start').hidden=true;$('#show-desktop').onclick=()=>{state.forEach(({w})=>w.hidden=true);$('#start').hidden=true};
 document.addEventListener('submit',e=>{if(!e.target.matches('.term-input'))return;e.preventDefault();const input=e.target.querySelector('input'),cmd=input.value.trim().toLowerCase();input.value='';const history=e.target.previousElementSibling;if(cmd==='clear'){history.textContent='';return}const responses={surprise:'Opening Purr & Pair…',search:'Opening search…',help:'whoami · ls · projects · surprise · search · github · linkedin · clear',whoami:'Aytaj Shakarzade — Software Engineering / AI / Product Development',ls:'My Projects   About Me   Tech Stack   My Journey   AI Lab   Contact',projects:'Opening Projects Explorer…',github:'Opening GitHub…',linkedin:'Opening LinkedIn…'};const line=document.createElement('p');line.textContent=`$ ${cmd}\n${responses[cmd]||'Unknown command. Try help.'}`;line.style.whiteSpace='pre-wrap';history.append(line);if(cmd==='projects')launchRoute('projects');if(cmd==='surprise')surprise();if(cmd==='search')openFinder();if(cmd==='github')window.open(github,'_blank','noopener');if(cmd==='linkedin')window.open(linkedin,'_blank','noopener');});
 function clock(){const now=new Date();$('#time').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',hour:'2-digit',minute:'2-digit',hour12:false}).format(now);$('#date').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',day:'2-digit',month:'2-digit',year:'numeric'}).format(now)}clock();setInterval(clock,1000);
-function setWallpaper(key){const walls={aurora:'',lake:'url(assets/wallpaper.jpg) center/cover no-repeat',blue:'linear-gradient(145deg,#c6d9eb,#8ba8d0)',peach:'linear-gradient(145deg,#fff2dc,#e5b5bf)'};if(!(key in walls))key='aurora';$('.wallpaper').style.background=walls[key];screenEl.classList.toggle('dark-wall',key==='lake');try{localStorage.setItem('desktop-wallpaper',key)}catch(e){}}try{setWallpaper(localStorage.getItem('desktop-wallpaper')||'aurora')}catch(e){}
+function setWallpaper(key){const walls={aurora:'',lake:'url(assets/wallpaper.jpg) center/cover no-repeat',blue:'linear-gradient(145deg,#c6d9eb,#8ba8d0)',peach:'linear-gradient(145deg,#fff2dc,#e5b5bf)'};if(!(key in walls))key='aurora';$('.wallpaper').style.background=walls[key];screenEl.classList.toggle('dark-wall',key==='lake');try{localStorage.setItem('desktop-wallpaper',key)}catch(e){}}try{setWallpaper(localStorage.getItem('desktop-wallpaper')||'peach')}catch(e){}
 
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!finder.open&&!$('#pair-game')&&!document.fullscreenElement){if(!$('#start').hidden){$('#start').hidden=true;return}const visible=[...state.values()].map(s=>s.w).filter(w=>!w.hidden).sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex));if(visible[0])visible[0].hidden=true;}});
@@ -238,6 +238,7 @@ quick.lastElementChild.onclick=()=>launchRoute("games");
 $('#start').prepend(quick);
 function openBookmark(){
   const key=location.hash.slice(1).toLowerCase();
+  if(key==='youtube'){launchRoute('web');showPage(state.get('web').w.querySelector('.miniweb'),'videos:');return}
   if(key==='surprise')return launchRoute('games');
   if(key==='search')return openFinder();
   const item=entries.find(x=>x.route===key||(x.slug&&'project/'+x.slug===key));
@@ -345,10 +346,70 @@ document.addEventListener('click',ev=>{
 
 
 let scratch=readLocal('purr-note');
+function bonusGame(mode){
+  if($('#pair-game'))return;
+  const speed=mode==='catch',title=speed?'Paw Sprint':'Moon Garden';
+  const d=document.createElement('dialog');d.id='pair-game';d.className='trail bonus';d.setAttribute('aria-label',title);
+  d.innerHTML='<header><strong>'+title+'</strong><button aria-label="Close game">×</button></header><p></p><div class="garden"></div><div class="prize" hidden></div><button class="new-round">Start</button>';
+  document.body.append(d);
+  const info=d.querySelector('p'),board=d.querySelector('.garden'),prize=d.querySelector('.prize'),start=d.querySelector('.new-round');
+  let timer,active=false,points=0,target=-1,end=0,lights=0,solution=0;
+  const masks=Array.from({length:9},(_,i)=>[i,i-3,i+3,i%3?i-1:-1,i%3<2?i+1:-1].reduce((m,k)=>k<0||k>8?m:m|1<<k,0));
+  const cells=masks.map((_,i)=>{const b=document.createElement('button');b.onclick=()=>tap(i);board.append(b);return b});
+  function update(){
+    cells.forEach((b,i)=>{
+      const on=speed?target===i:!!(lights&(1<<i));
+      b.classList.toggle('lit',on);b.textContent=speed?(on?'🐾':'·'):(on?'✿':'☾');
+      b.setAttribute('aria-label',(speed?(on?'Paw':'Empty'):(on?'Flower':'Moon'))+' '+(i+1));
+    });
+    if(!speed)info.textContent='Turn all moons into flowers. Each tap flips a cross. Moves: '+points;
+  }
+  function move(){target=(target+1+Math.floor(Math.random()*8))%9;update()}
+  function stop(win){
+    active=false;clearInterval(timer);start.hidden=false;start.textContent='Play again';board.hidden=true;
+    if(!win){info.textContent=points+' of 12 paws. Try again!';return}
+    info.textContent=speed?'All 12 paws caught!':'Garden complete in '+points+' moves!';
+    prize.hidden=false;award(prize);
+  }
+  function tick(){
+    const left=Math.ceil((end-Date.now())/1000);
+    if(left<=0){stop(false);return}
+    info.textContent=points+' / 12 paws · '+left+' seconds';
+  }
+  function tap(i){
+    if(!active)return;
+    if(speed){
+      if(Date.now()>=end)return stop(false);
+      if(i!==target)return;
+      if(++points===12)return stop(true);
+      move();tick();
+    }else{
+      points++;lights^=masks[i];solution^=1<<i;
+      if(lights===511)return stop(true);
+      update();
+    }
+  }
+  start.onclick=()=>{
+    start.hidden=prize.hidden=true;board.hidden=false;points=0;active=true;
+    if(speed){end=Date.now()+20000;move();tick();timer=setInterval(tick,200)}
+    else{
+      lights=511;solution=[17,69,146,273,266,340][Math.floor(Math.random()*6)];
+      masks.forEach((m,i)=>{if(solution&(1<<i))lights^=m});update();
+    }
+  };
+  info.textContent=speed?'Catch 12 paw prints in 20 seconds.':'Grow nine flowers. Tap a moon to flip it and its neighbours.';
+  board.hidden=true;
+  d.querySelector('header button').onclick=()=>d.close();
+  d.onclose=()=>{clearInterval(timer);d.remove()};d.showModal();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bonus]');if(b)bonusGame(b.dataset.bonus)});
+
 function gamesView(){
   return `<div class="arcade"><h2>Games</h2><div class="game-grid">
     <button data-playcat>${kitten()}<strong>Purr &amp; Pair</strong><span>Match cards to unlock kitten accessories and stickers.</span><b>Play</b></button>
-    <button data-stars><span class="stars-art">✦ ✧</span><strong>Star Trail</strong><span>Remember the glowing stars. Repeat five patterns to earn a sticker.</span><b>Play</b></button></div>
+    <button data-stars><span class="stars-art">✦ ✧</span><strong>Star Trail</strong><span>Remember the glowing stars. Repeat five patterns to earn a sticker.</span><b>Play</b></button>
+    <button data-bonus="catch"><span class="stars-art">🐾</span><strong>Paw Sprint</strong><span>Catch 12 paw prints before time runs out.</span><b>Play</b></button>
+    <button data-bonus="moon"><span class="stars-art">☾ ✿</span><strong>Moon Garden</strong><span>Turn nine moons into flowers with a few clever taps.</span><b>Play</b></button></div>
     <button data-route="closet">Kitten wardrobe →</button></div>`;
 }
 function starTrail(){
@@ -387,7 +448,61 @@ function starTrail(){
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-stars]'))starTrail()});
 
+const paintUI=`<div class="studio"><div class="tools"><input aria-label="Brush colour" type="color" value="#6755aa"><input aria-label="Brush size" type="range" min="2" max="48" value="9"><button>Undo</button><button>Eraser</button><button>Clear</button><button>Save PNG</button></div><canvas aria-label="Sketch pad" width="960" height="600"></canvas><small>Draw with a mouse or finger. Save before closing.</small></div>`;
+function initPaint(w){
+  const c=w.querySelector('.studio canvas'),ctx=c.getContext('2d'),history=[];
+  const [colour,size]=w.querySelectorAll('.studio input'),[undo,eraser,clear,save]=w.querySelectorAll('.studio button');
+  function blank(){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height)}
+  function remember(){history.push(ctx.getImageData(0,0,c.width,c.height));if(history.length>10)history.shift()}
+  let wiping=false,pointer=null,prev;
+  blank();
+  undo.onclick=()=>{if(history.length)ctx.putImageData(history.pop(),0,0)};
+  eraser.onclick=()=>{wiping=!wiping;eraser.textContent=wiping?'Brush':'Eraser'};
+  clear.onclick=()=>{remember();blank()};
+  save.onclick=()=>{const a=document.createElement('a');a.download='Sketch.png';a.href=c.toDataURL();a.click()};
+  function draw(e){
+    if(pointer!==e.pointerId)return;
+    const r=c.getBoundingClientRect(),p=[(e.clientX-r.left)*960/r.width,(e.clientY-r.top)*600/r.height];
+    ctx.lineCap='round';ctx.lineWidth=Number(size.value);ctx.strokeStyle=wiping?'white':colour.value;
+    ctx.beginPath();ctx.moveTo(...(prev||[p[0]-.01,p[1]]));ctx.lineTo(...p);ctx.stroke();prev=p;
+  }
+  c.onpointerdown=e=>{if(pointer!==null)return;remember();c.setPointerCapture(e.pointerId);pointer=e.pointerId;prev=null;draw(e)};
+  c.onpointermove=draw;c.onlostpointercapture=()=>pointer=null;
+}
+const focusUI=`<div class="plan"><h2>Focus</h2><div class="timer"><output>25:00</output><div class="tools"><button>Start</button><button>Reset</button><button>5 min break</button></div></div>
+  <form class="task-add"><input placeholder="What’s next?" required maxlength="150" aria-label="New task"><button>Add</button></form><div class="todo-list"></div><small>Tasks stay in this browser.</small></div>`;
+function initFocus(w){
+  const plan=w.querySelector('.plan'),out=plan.querySelector('output'),list=plan.querySelector('.todo-list');
+  let tasks=[];try{tasks=JSON.parse(readLocal('desk-tasks')||'[]')}catch{}
+  function sync(){
+    writeLocal('desk-tasks',JSON.stringify(tasks));list.replaceChildren();
+    tasks.forEach((task,i)=>{
+      const row=document.createElement('div'),label=document.createElement('label'),box=document.createElement('input'),remove=document.createElement('button');
+      box.type='checkbox';box.checked=task.done;box.onchange=()=>{task.done=box.checked;sync()};
+      label.append(box,document.createTextNode(task.name));remove.textContent='×';remove.setAttribute('aria-label','Remove '+task.name);
+      remove.onclick=()=>{tasks.splice(i,1);sync()};row.append(label,remove);list.append(row);
+    });
+  }
+  sync();
+  const form=plan.querySelector('form');
+  form.onsubmit=e=>{e.preventDefault();const name=form.querySelector('input').value.trim();if(name){tasks.push({name,done:false});sync();form.reset()}};
+  const [start,reset,rest]=plan.querySelectorAll('.timer button');
+  let duration=1500,left=duration,end=0;
+  function tick(){
+    if(!plan.isConnected){clearInterval(interval);return}
+    if(end)left=Math.max(0,Math.ceil((end-Date.now())/1000));
+    if(!left){end=0;start.textContent='Restart';out.textContent='Done!';return}
+    out.textContent=[Math.floor(left/60),left%60].map(x=>String(x).padStart(2,'0')).join(':');
+  }
+  const interval=setInterval(tick,500);
+  start.onclick=()=>{tick();if(!left)left=duration;end=end?0:Date.now()+left*1000;start.textContent=end?'Pause':'Start';tick()};
+  reset.onclick=()=>{end=0;left=duration;start.textContent='Start';tick()};
+  rest.onclick=()=>{duration=duration===1500?300:1500;rest.textContent=duration===300?'25 min focus':'5 min break';reset.click()};
+}
+
 function pcView(route){
+  if(route==='focus')return focusUI;
+  if(route==='paint')return paintUI;
   if(route==='games')return gamesView();
   if(route==='closet')return wardrobe();
   if(route==='notes')return doc('Notepad','<textarea class="scratch" aria-label="Notepad" placeholder="Write a note…" maxlength="100000">'+esc(scratch)+'</textarea><div class="tools"><small>Local to this browser</small><button data-export>Save .txt</button></div>');
@@ -415,6 +530,51 @@ function loadSearch(){
   });
   return googleReady;
 }
+// Only individual videos and playlists use the official YouTube player.
+function youtubeRoute(raw){
+  const q=raw.trim();
+  if(/^youtube(?:\s|$)/i.test(q))return 'videos:'+q.slice(7).trim();
+  let u;
+  try{u=new URL(/^https?:/i.test(q)?q:'https://'+q)}catch{return ''}
+  if(!/(^|\.)(youtube\.com|youtube-nocookie\.com|youtu\.be)$/i.test(u.hostname))return '';
+  const parts=u.pathname.split('/').filter(Boolean);
+  const id=u.hostname.endsWith('youtu.be')?parts[0]:['embed','shorts','live','v'].includes(parts[0])?parts[1]:u.searchParams.get('v');
+  if(/^[\w-]{11}$/.test(id||''))return 'watch:'+id;
+  const list=u.searchParams.get('list');
+  if(/^[\w-]{10,90}$/.test(list||''))return 'list:'+list;
+  return 'videos:'+(u.searchParams.get('search_query')||parts.find(x=>x.startsWith('@'))||'');
+}
+function videoPage(pane,route){
+  const term=route.slice(route.indexOf(':')+1);
+  pane.innerHTML='<form class="map-query video-search"><input aria-label="Find a YouTube video" placeholder="Search YouTube or paste a video link" required><button>Search</button></form><div class="video-body"></div>';
+  const body=pane.lastElementChild;
+  if(route.startsWith('videos:')){
+    pane.querySelector('input').value=term;
+    if(term)desktopGoogle(body,'site:youtube.com/watch '+term);
+    else body.innerHTML='<div class="webhome"><h2>YouTube</h2><p>Find videos with Google or paste a YouTube link above.</p><div class="tools"><button data-page="videos:Baku city tour">Baku city tour</button><button data-page="videos:NASA space station">Space station</button><button data-page="videos:kitten adventures">Kittens</button></div><small>Only videos that allow embedding can play here.</small></div>';
+    return;
+  }
+  const frame=document.createElement('iframe');
+  frame.title='YouTube video player';frame.allowFullscreen=true;
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.allow='encrypted-media; picture-in-picture; fullscreen; accelerometer; gyroscope';
+  const path=route.startsWith('watch:')?term+'?':'videoseries?list='+encodeURIComponent(term)+'&';
+  frame.src='https://www.youtube.com/embed/'+path+'playsinline=1&origin='+encodeURIComponent(location.origin);
+  body.append(frame);
+  const note=document.createElement('small');note.className='webnotice';
+  note.textContent='If the creator restricts playback, choose another video with ← or search above.';
+  body.append(note);
+}
+function resultRoute(link){
+  try{
+    let u=new URL(link);
+    if(/(^|\.)google\.com$/.test(u.hostname)&&u.pathname==='/url'){
+      const direct=u.searchParams.get('url')||u.searchParams.get('q');
+      if(direct&&/^https?:\/\//i.test(direct))u=new URL(direct);
+    }
+    return youtubeRoute(u.href);
+  }catch{return ''}
+}
 function desktopGoogle(pane,q){
   pane.innerHTML='<div class="webhome"><h2>Google Search</h2><p>Search across 26 selected sites</p><form class="desk-search same-google"><input type="search" aria-label="Google query" placeholder="Search with Google" required><button>Search</button></form></div>';
   if(!q){pane.querySelector('input').focus();return}
@@ -430,6 +590,8 @@ function desktopGoogle(pane,q){
   host.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');
     if(!a||!a.closest('.gsc-webResult,.gsc-imageResult')||!/^https?:/.test(a.href))return;
+    const yt=resultRoute(a.href)||resultRoute(a.getAttribute('data-ctorig'));
+    if(yt){e.preventDefault();e.stopPropagation();showPage(host.closest('.miniweb'),yt);return}
     a.target=frame.name;host.hidden=true;back.hidden=frame.hidden=false;
   },true);
   loadSearch().then(api=>{
@@ -444,7 +606,7 @@ function desktopGoogle(pane,q){
 }
 const webHistory=new WeakMap();
 const startWeb=`<div class="webhome"><h2>Browser</h2><p>Search 26 sites with Google or enter a web address.</p>
-<div class="tools"><button data-page="maps:Baku">Google Maps</button><button data-page="wiki:Baku">Wikipedia</button><button data-page="https://signalstudio.social/">Signal Studio</button><button data-page="google:">Google Search</button></div>
+<div class="tools"><button class="yt-btn" data-page="videos:">▶ YouTube</button><button data-page="maps:Baku">Google Maps</button><button data-page="wiki:Baku">Wikipedia</button><button data-page="https://signalstudio.social/">Signal Studio</button><button data-page="google:">Google Search</button></div>
 <small>Pages open inside this window when the site allows it.</small></div>`;
 function showPage(web,route,step=0){
   let h=webHistory.get(web);
@@ -458,6 +620,10 @@ function showPage(web,route,step=0){
   field.value=route==='home'?'':route.replace(/^(wiki|maps|google):/,'');
   pane.replaceChildren();
   if(route==='home'){pane.innerHTML=startWeb;return}
+  if(/^(videos|watch|list):/.test(route)){
+    field.value=route.startsWith('watch:')?'https://www.youtube.com/watch?v='+route.slice(6):route.startsWith('list:')?'https://www.youtube.com/playlist?list='+route.slice(5):('youtube '+route.slice(7)).trim();
+    videoPage(pane,route);return
+  }
   if(route.startsWith('google:')){desktopGoogle(pane,route.slice(7));return}
   if(route.startsWith('wiki:')){
     const q=route.slice(5),results=document.createElement('div');
@@ -491,6 +657,7 @@ function showPage(web,route,step=0){
 }
 function browseValue(value){
   const q=value.trim();
+  const yt=youtubeRoute(q);if(yt)return yt;
   if(!/^(https?:\/\/|(?:[\w-]+\.)+[a-z]{2,}(?:[/?#:]|$))/i.test(q))return 'google:'+q;
   try{
     const u=new URL(/^https?:/i.test(q)?q:'https://'+q);
@@ -507,7 +674,7 @@ document.addEventListener('submit',e=>{
   if(!form.matches('.webbar,.map-query,.desk-search'))return;
   e.preventDefault();
   const value=form.querySelector('input').value.trim();
-  if(value)showPage(form.closest('.miniweb'),form.matches('.map-query')?'maps:'+value:form.matches('.desk-search')?'google:'+value:browseValue(value));
+  if(value)showPage(form.closest('.miniweb'),form.matches('.video-search')?(youtubeRoute(value)||'videos:'+value):form.matches('.map-query')?'maps:'+value:form.matches('.desk-search')?(youtubeRoute(value)||'google:'+value):browseValue(value));
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('.miniweb button[type=button],.miniweb [data-page]');
