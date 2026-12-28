@@ -89,3 +89,45 @@ body{background:#24282b;display:block}
  .desktop-icon img,.file img,.pick img{transition:transform .2s ease}
  .desktop-icon:hover img,.file:hover img,.pick:hover img{transform:translateY(-3px) rotate(-4deg)}
 }
+
+#purr{position:absolute;bottom:49px;left:56%;width:clamp(73px,9vw,119px);padding:0;background:none;z-index:2;transition:left 0s linear;touch-action:manipulation;filter:drop-shadow(0 5px 4px #493c5825)}
+#purr span,#purr svg{display:block;width:100%;height:auto;overflow:visible}
+#purr span{transform-origin:50% 85%;margin-bottom:-13%}
+#purr b{position:absolute;bottom:90%;left:50%;transform:translateX(-50%);background:#fff9fc;border-radius:16px;padding:6px 11px;white-space:nowrap;color:#a04c75;font-size:15px}
+#purr b:empty{display:none}
+#purr .tail{transform-origin:89px 98px}
+#purr .eyes{transform-origin:62px 52px}
+#purr .head{transform-origin:62px 78px}
+#purr.mood0 .eyes,#purr.mood2 .eyes{transform:scaleY(.12);animation:none}
+#purr.mood1 .head{transform:rotate(14deg)}
+#purr.mood2 span{transform:scaleY(.75)}
+#purr.mood4 .head{transform:rotate(-14deg)}
+@media(prefers-reduced-motion:no-preference){
+ #purr .tail{animation:sway 1.5s ease-in-out infinite alternate}
+ #purr .eyes{animation:catBlink 4s infinite}
+ #purr.moving span{animation:trot .34s ease-in-out infinite alternate}
+ #purr.mood0 span,#purr.mood3 span{animation:kitJump .5s ease-in-out 2}
+ #purr.mood4 span{animation:trot .14s ease-in-out 6 alternate}
+ #purr b{transition:opacity .2s}
+ @keyframes kitJump{50%{transform:translateY(-28px) rotate(-7deg)}}
+ @keyframes catBlink{0%,45%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
+ @keyframes sway{to{transform:rotate(-23deg)}}
+ @keyframes trot{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-6px)}}
+}
+.tools,.webbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}
+.tools a,.tools button,.looks button,.webbar button{border-radius:12px;background:#e4e9fd;padding:9px 14px;color:#3b4673;font-weight:600;font-size:13px}
+.tools button:hover,.tools a:hover,.looks button:hover,.webbar button:hover{background:#cbd6fd}
+.webbar input,.scratch{background:white;border:1px solid #cbd6ec;padding:13px;border-radius:15px;flex:1;min-width:0;font:16px system-ui}
+.scratch{width:100%;min-height:210px;resize:vertical;background:#fffcf1}
+.looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(133px,1fr));gap:9px}
+.looks>div{display:grid;align-content:start;justify-items:center;gap:6px;text-align:center;background:#f4f0fb;border-radius:17px;padding:10px}
+.looks svg,#pair-game .prize svg{width:96px;height:auto}
+#pair-game .tools{justify-content:center}
+#pair-game header svg{height:auto}
+.tray button[title]{background:none;font-size:18px}
+.start-menu{max-height:calc(100% - 62px);overflow:auto}
+.pinned{overflow-x:auto;max-width:calc(100% - 530px)}
+.pinned .task-btn{flex-shrink:0}
+@media(max-width:920px){.task-search{display:none}.pinned{max-width:calc(100% - 340px)}}
+@media(max-width:720px){.pinned{max-width:calc(100% - 148px)}.desktop-icons{grid-template-rows:repeat(5,minmax(49px,74px));grid-auto-columns:min(74px,27vw)}#purr{bottom:46px}}
+@media(max-height:540px){.desktop-icons{grid-template-rows:repeat(3,minmax(48px,65px));grid-auto-columns:min(75px,18vw)}.desktop-icon img{width:32px;height:32px}.desktop-icon span{font-size:10px}}
