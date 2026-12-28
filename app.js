@@ -46,12 +46,12 @@ function render(id,route,q=''){const {w}=state.get(id), v=view(route,q);w.queryS
 function navigate(id,route,record=true){const s=state.get(id);if(record&&route!==s.route)s.history.push(s.route);s.route=route;s.w.querySelector('.search-box').value='';render(id,route);}
 document.addEventListener('click',e=>{const target=e.target.closest('button');if(!target)return;const launch=target.dataset.launch;if(target.matches('.task-search')){openFinder();return}if(launch){if(target.dataset.task&&state.get(launch)&&!state.get(launch).w.hidden){const w=state.get(launch).w;if(w.style.zIndex==z){w.hidden=true;return}front(w);return}const w=show(launch);return}const w=target.closest('.window');if(w){const id=w.dataset.app,s=state.get(id);if(target.dataset.route)navigate(id,target.dataset.route);else if(target.dataset.action==='close'){w.remove();state.delete(id);updateTask(id,false)}else if(target.dataset.action==='min')w.hidden=true;else if(target.dataset.action==='max')w.classList.toggle('max');else if(target.dataset.action==='back'){if(s.history.length)navigate(id,s.history.pop(),false)}else if(target.dataset.action==='home')navigate(id,'computer');else if(target.dataset.wall){setWallpaper(target.dataset.wall)}}});
 $('#start-btn').onclick=()=>{$('#start').hidden=!$('#start').hidden};$('#sleep').onclick=()=>$('#start').hidden=true;$('#show-desktop').onclick=()=>{state.forEach(({w})=>w.hidden=true);$('#start').hidden=true};
-document.addEventListener('submit',e=>{if(!e.target.matches('.term-input'))return;e.preventDefault();const input=e.target.querySelector('input'),cmd=input.value.trim().toLowerCase();input.value='';const history=e.target.previousElementSibling;if(cmd==='clear'){history.textContent='';return}const responses={surprise:'Opening a random project…',search:'Opening search…',help:'whoami · ls · projects · surprise · search · github · linkedin · clear',whoami:'Aytaj Shakarzade — Software Engineering / AI / Product Development',ls:'My Projects   About Me   Tech Stack   My Journey   AI Lab   Contact',projects:'Opening Projects Explorer…',github:'Opening GitHub…',linkedin:'Opening LinkedIn…'};const line=document.createElement('p');line.textContent=`$ ${cmd}\n${responses[cmd]||'Unknown command. Try help.'}`;line.style.whiteSpace='pre-wrap';history.append(line);if(cmd==='projects')launchRoute('projects');if(cmd==='surprise')surprise();if(cmd==='search')openFinder();if(cmd==='github')window.open(github,'_blank','noopener');if(cmd==='linkedin')window.open(linkedin,'_blank','noopener');});
+document.addEventListener('submit',e=>{if(!e.target.matches('.term-input'))return;e.preventDefault();const input=e.target.querySelector('input'),cmd=input.value.trim().toLowerCase();input.value='';const history=e.target.previousElementSibling;if(cmd==='clear'){history.textContent='';return}const responses={surprise:'Opening Purr & Pair…',search:'Opening search…',help:'whoami · ls · projects · surprise · search · github · linkedin · clear',whoami:'Aytaj Shakarzade — Software Engineering / AI / Product Development',ls:'My Projects   About Me   Tech Stack   My Journey   AI Lab   Contact',projects:'Opening Projects Explorer…',github:'Opening GitHub…',linkedin:'Opening LinkedIn…'};const line=document.createElement('p');line.textContent=`$ ${cmd}\n${responses[cmd]||'Unknown command. Try help.'}`;line.style.whiteSpace='pre-wrap';history.append(line);if(cmd==='projects')launchRoute('projects');if(cmd==='surprise')surprise();if(cmd==='search')openFinder();if(cmd==='github')window.open(github,'_blank','noopener');if(cmd==='linkedin')window.open(linkedin,'_blank','noopener');});
 function clock(){const now=new Date();$('#time').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',hour:'2-digit',minute:'2-digit',hour12:false}).format(now);$('#date').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',day:'2-digit',month:'2-digit',year:'numeric'}).format(now)}clock();setInterval(clock,1000);
 function setWallpaper(key){const walls={aurora:'',lake:'url(assets/wallpaper.jpg) center/cover no-repeat',blue:'linear-gradient(145deg,#c6d9eb,#8ba8d0)',peach:'linear-gradient(145deg,#fff2dc,#e5b5bf)'};if(!(key in walls))key='aurora';$('.wallpaper').style.background=walls[key];screenEl.classList.toggle('dark-wall',key==='lake');try{localStorage.setItem('desktop-wallpaper',key)}catch(e){}}try{setWallpaper(localStorage.getItem('desktop-wallpaper')||'aurora')}catch(e){}
 
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!finder.open){if(!$('#start').hidden){$('#start').hidden=true;return}const visible=[...state.values()].map(s=>s.w).filter(w=>!w.hidden).sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex));if(visible[0])visible[0].hidden=true;}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!finder.open&&!$('#pair-game')){if(!$('#start').hidden){$('#start').hidden=true;return}const visible=[...state.values()].map(s=>s.w).filter(w=>!w.hidden).sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex));if(visible[0])visible[0].hidden=true;}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#start, #start-btn'))$('#start').hidden=true;});
 
 /* Desktop shortcuts share the same routes as the project explorer. */
@@ -69,8 +69,133 @@ function launchRoute(route) {
   (w.querySelector('.term-input input')||w.querySelector('.content')).focus({preventScroll:true});
 }
 function surprise() {
-  const choices=shortcuts.filter(p=>p.route!==state.get('projects')?.route);
-  launchRoute(choices[Math.floor(Math.random()*choices.length)].route);
+  if (document.querySelector('#pair-game')) return;
+  $('#start').hidden=true;
+  const game=document.createElement('dialog');
+  game.id='pair-game';
+  game.setAttribute('aria-label','Purr & Pair');
+  game.innerHTML=`
+    <style>
+      #pair-game{width:min(94vw,455px);padding:clamp(12px,4vw,24px);max-height:94dvh;overflow:auto;background:linear-gradient(155deg,#fff9ef,#f5efff 55%,#e7f3ff);color:#39324e;border:2px solid white;box-shadow:0 24px 90px #24234455;border-radius:26px;text-align:center;font:14px/1.4 system-ui,sans-serif}
+      #pair-game::backdrop{background:#2a254755;backdrop-filter:blur(5px)}
+      #pair-game header,#pair-game footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+      #pair-game h2{font-size:22px;margin:0;letter-spacing:-.6px}
+      #pair-game svg{width:68px;overflow:visible}
+      #pair-game button{border:0;border-radius:13px;min-height:38px;padding:7px 11px;background:#ffffffba;font-weight:600;color:#544976}
+      #pair-game button:hover{background:#fff}
+      #pair-game [aria-label="Close game"]{font-size:20px}
+      #pair-game .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 1px}
+      #pair-game .tiles button{aspect-ratio: .86;padding:0;font-size:26px;background:linear-gradient(135deg,#a197e8,#736cc6);color:#fff;border:2px solid #fff9;box-shadow:0 4px 0 #6159a7;position:relative}
+      #pair-game .tiles button:hover{filter:brightness(1.09)}
+      #pair-game .tiles button.up{background:white;box-shadow:0 4px 0 #dbd3e8}
+      #pair-game .tiles button.hit{background:#d6f6e8;box-shadow:0 4px 0 #8ccbbb;opacity:1}
+      #pair-game .hit:after{content:"✓";position:absolute;right:5px;top:1px;font-size:14px;color:#207857}
+      #pair-game .tiles img{display:block;width:68%;margin:auto}
+      #pair-game .stats{font-size:12px;font-weight:600}
+      #pair-game .prize{margin:15px 0;padding:20px 8px;background:#ffffffc9;border-radius:18px}
+      #pair-game .prize img{width:68px}
+      #pair-game .prize button{background:#524892;color:white;padding:12px 18px}
+      #pair-game .prize h3{margin:5px 0 15px;font-size:20px}
+      #pair-game .tail{transform-origin:88px 98px}
+      @media(max-height:490px){#pair-game .tiles{max-width:250px;margin:10px auto}#pair-game svg{width:42px}#pair-game p{margin:5px 0}}
+      @media(prefers-reduced-motion:no-preference){
+        #pair-game .tail{animation:pawWave 1.3s ease-in-out infinite alternate}
+        #pair-game .up,#pair-game .prize{animation:flipPair .22s ease-out}
+        #pair-game .hit{animation:popPair .35s ease-out}
+        @keyframes pawWave{to{transform:rotate(-24deg)}}
+        @keyframes flipPair{from{transform:rotateY(85deg)}}
+        @keyframes popPair{50%{transform:translateY(-6px) rotate(4deg)}}
+      }
+    </style>
+    <header><svg viewBox="0 0 145 116" aria-hidden="true"><g stroke="#493c58" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<g class="tail"><path d="M88 99Q142 113 130 71" stroke-width="17" fill="none"/><path d="M88 99Q142 113 130 71" stroke="#ffcca0" stroke-width="10" fill="none"/></g>
+<path d="M32 69Q10 115 45 111H90Q115 110 91 65" fill="#fff5e7"/>
+<g class="head"><path d="M16 45Q10 -8 24 6L47 21Q62 17 77 21L100 6Q114 -5 108 44Q120 90 63 88Q5 90 16 45Z" fill="#fff8ec"/>
+<path d="M18 41Q15 -5 25 9L46 23Q41 41 18 41" fill="#ffc395" stroke="none"/>
+<path d="M22 28L22 14L34 23M91 23L102 14L101 30" fill="#ffadb5" stroke="none"/>
+<path d="M27 64h9m51 0h9" stroke="#ffb2ad" stroke-width="8"/>
+<g class="eyes" fill="#493c58"><ellipse cx="42" cy="52" rx="4" ry="6"/><ellipse cx="82" cy="52" rx="4" ry="6"/></g>
+<path d="M53 61q4 7 9 0q5 7 9 0" fill="none"/><path d="M60 57h4l-2 2Z" fill="#493c58"/>
+<path d="M11 56L2 53m10 11L3 67m109-11 9-3m-9 11 9 3"/></g>
+<path d="M32 110q0-21 17-13q5 3 4 13Zm37 0q0-21 17-13q5 3 4 13Z" fill="#fff8ec"/></g></svg><h2>Purr &amp; Pair</h2><button aria-label="Close game">×</button></header>
+    <p aria-live="polite" class="hint"></p>
+    <div class="tiles"></div>
+    <div class="prize" hidden></div>
+    <footer><span class="stats"></span><button class="again">Shuffle</button><button class="skip">Skip ↗</button></footer>`;
+  document.body.append(game);
+  const find=s=>game.querySelector(s);
+  const board=find('.tiles'), hint=find('.hint'), prize=find('.prize');
+  const faces=[['folder','Folder'],['terminal','Terminal'],['mail','Mail'],['pc','Computer']];
+  let first, locked, pairs, turns, timer, reward;
+  const update=()=>find('.stats').textContent=pairs+' / 4 pairs · '+turns+' moves';
+  const finish=()=>{
+    let best=turns;
+    try {
+      best=Math.min(turns,Number(localStorage.getItem('pair-best'))||turns);
+      localStorage.setItem('pair-best',String(best));
+    } catch {}
+    hint.textContent='Purrfect! '+turns+' moves · Best on this device: '+best;
+    board.hidden=true;
+    board.style.display='none';
+    prize.hidden=false;
+    prize.innerHTML=img(reward.icon)+'<h3>'+esc(reward.title)+'</h3><button>Open my surprise ↗</button>';
+    prize.querySelector('button').onclick=openPrize;
+    prize.querySelector('button').focus();
+    find('.again').textContent='Play again';
+    find('.skip').hidden=true;
+  };
+  function openPrize(){
+    const route=reward.route;
+    game.close();
+    launchRoute(route);
+  }
+  function cover(card,i){
+    card.className='';
+    card.textContent='✦';
+    card.setAttribute('aria-label','Card '+(i+1));
+  }
+  function startRound(){
+    clearTimeout(timer);
+    first=null;locked=false;pairs=turns=0;
+    const choices=shortcuts.filter(p=>p.route!==state.get('projects')?.route);
+    reward=choices[Math.floor(Math.random()*choices.length)];
+    hint.textContent='Find 4 matching pairs to unlock a mystery project.';
+    board.hidden=false;board.style.display='grid';board.replaceChildren();
+    prize.hidden=true;find('.skip').hidden=false;find('.again').textContent='Shuffle';
+    update();
+    const cards=[0,1,2,3,0,1,2,3];
+    for(let i=cards.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [cards[i],cards[j]]=[cards[j],cards[i]];
+    }
+    cards.forEach((face,i)=>{
+      const card=document.createElement('button');
+      cover(card,i);
+      board.append(card);
+      card.onclick=()=>{
+        if(locked||card.disabled||card===first?.card)return;
+        card.className='up';card.innerHTML=img(faces[face][0]);
+        card.setAttribute('aria-label',faces[face][1]+' · '+(i+1));
+        if(!first){first={card,face,i};return}
+        const other=first;first=null;turns++;
+        if(face===other.face){
+          pairs++;
+          for(const tile of [card,other.card]){tile.className='hit';tile.disabled=true}
+          hint.textContent=['','One pair! Three to go.','Halfway there!','Just one pair left…','Mystery unlocked!'][pairs];
+          if(pairs===4){locked=true;timer=setTimeout(finish,540)}
+        }else{
+          locked=true;hint.textContent='Remember those two. Try another pair!';
+          timer=setTimeout(()=>{cover(card,i);cover(other.card,other.i);locked=false},850);
+        }
+        update();
+      };
+    });
+  }
+  find('header button').onclick=()=>game.close();
+  find('.again').onclick=startRound;
+  find('.skip').onclick=openPrize;
+  game.onclose=()=>{clearTimeout(timer);game.remove()};
+  startRound();game.showModal();
 }
 const finder=document.createElement('dialog');
 finder.className='finder';
@@ -104,7 +229,7 @@ finder.onkeydown=e=>{
 };
 $('.task-search').textContent='⌕  Search   ·   Ctrl K';
 document.addEventListener('keydown',e=>{
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openFinder()}
+  if(!$('#pair-game')&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openFinder()}
 });
 const deck=document.createElement('aside');
 deck.className='project-deck';
