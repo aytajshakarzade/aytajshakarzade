@@ -396,14 +396,54 @@ function pcView(route){
       <button type="button" data-nav="back" aria-label="Previous page" disabled>←</button>
       <button type="button" data-nav="next" aria-label="Next page" disabled>→</button>
       <button type="button" data-nav="home" aria-label="Browser home">⌂</button>
-      <input type="search" placeholder="Search Wikipedia or enter a URL" aria-label="Search or enter URL" autocomplete="off" required>
+      <input type="search" placeholder="Search Google or enter a URL" aria-label="Search or enter URL" autocomplete="off" required>
       <button>Go</button>
     </form>
     <div class="webpage"></div>
   </section>`;
 }
+let googleReady, searchSerial=0;
+function loadSearch(){
+  if(window.google?.search?.cse?.element)return Promise.resolve(window.google.search.cse.element);
+  if(!googleReady)googleReady=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const timer=setTimeout(()=>{googleReady=null;reject(new Error('Search timeout'))},15000);
+    window.__gcse={parsetags:'explicit',callback:()=>{clearTimeout(timer);resolve(window.google.search.cse.element)}};
+    script.async=true;script.src='https://cse.google.com/cse.js?cx=87c5ff77e4a17451d';
+    script.onerror=()=>{clearTimeout(timer);googleReady=null;reject(new Error('Search unavailable'))};
+    document.head.append(script);
+  });
+  return googleReady;
+}
+function desktopGoogle(pane,q){
+  pane.innerHTML='<div class="webhome"><h2>Google Search</h2><p>Search across 26 selected sites</p><form class="desk-search same-google"><input type="search" aria-label="Google query" placeholder="Search with Google" required><button>Search</button></form></div>';
+  if(!q){pane.querySelector('input').focus();return}
+  const host=document.createElement('div');
+  const name='desktopSearch'+(++searchSerial);
+  host.id=name;host.className='google-host';host.style.cssText='overflow:auto;flex:1;padding:10px;min-height:100px;background:white';
+  const status=document.createElement('div');status.style.padding='10px';status.textContent='Searching 26 sites with Google…';
+  const frame=document.createElement('iframe');frame.name=name+'View';frame.title='Selected result';
+  frame.setAttribute('sandbox','allow-scripts allow-forms');frame.hidden=true;
+  const back=document.createElement('button');back.textContent='← Return to Google results';back.hidden=true;
+  back.onclick=()=>{back.hidden=frame.hidden=true;host.hidden=false;frame.src='about:blank'};
+  pane.replaceChildren(status,host,back,frame);
+  host.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||!a.closest('.gsc-webResult,.gsc-imageResult')||!/^https?:/.test(a.href))return;
+    a.target=frame.name;host.hidden=true;back.hidden=frame.hidden=false;
+  },true);
+  loadSearch().then(api=>{
+    if(!host.isConnected)return;
+    api.render({div:name,tag:'searchresults-only',gname:name,attributes:{linkTarget:frame.name,enableHistory:false,autoSearchOnLoad:false}});
+    api.getElement(name).execute(q);status.remove();
+  }).catch(()=>{
+    if(!host.isConnected)return;
+    status.textContent='Google Search could not load. Check your connection or try Wikipedia.';
+    const alt=document.createElement('button');alt.textContent='Try Wikipedia';alt.dataset.page='wiki:'+q;host.append(alt);
+  });
+}
 const webHistory=new WeakMap();
-const startWeb=`<div class="webhome"><h2>Browser</h2><p>Search Wikipedia or enter a web address above.</p>
+const startWeb=`<div class="webhome"><h2>Browser</h2><p>Search 26 sites with Google or enter a web address.</p>
 <div class="tools"><button data-page="maps:Baku">Google Maps</button><button data-page="wiki:Baku">Wikipedia</button><button data-page="https://signalstudio.social/">Signal Studio</button><button data-page="google:">Google Search</button></div>
 <small>Pages open inside this window when the site allows it.</small></div>`;
 function showPage(web,route,step=0){
@@ -418,13 +458,7 @@ function showPage(web,route,step=0){
   field.value=route==='home'?'':route.replace(/^(wiki|maps|google):/,'');
   pane.replaceChildren();
   if(route==='home'){pane.innerHTML=startWeb;return}
-  if(route.startsWith('google:')){
-    pane.innerHTML=`<div class="webhome"><h2>Google Search</h2>
-    <p>Google does not allow its search page inside this window. You can search Wikipedia here or leave the desktop to use Google in this same tab.</p>
-    <form class="same-google" action="https://www.google.com/search" method="get"><input type="search" name="q" required aria-label="Google query" placeholder="Search Google"><button>Leave desktop for Google →</button></form>
-    <div class="tools"><button data-page="home">Stay on desktop</button><button data-page="maps:Baku">Google Maps</button></div></div>`;
-    pane.querySelector('input').value=field.value;return;
-  }
+  if(route.startsWith('google:')){desktopGoogle(pane,route.slice(7));return}
   if(route.startsWith('wiki:')){
     const q=route.slice(5),results=document.createElement('div');
     results.className='webresults';pane.append(results);
@@ -457,7 +491,7 @@ function showPage(web,route,step=0){
 }
 function browseValue(value){
   const q=value.trim();
-  if(!/^(https?:\/\/|(?:[\w-]+\.)+[a-z]{2,}(?:[/?#:]|$))/i.test(q))return 'wiki:'+q;
+  if(!/^(https?:\/\/|(?:[\w-]+\.)+[a-z]{2,}(?:[/?#:]|$))/i.test(q))return 'google:'+q;
   try{
     const u=new URL(/^https?:/i.test(q)?q:'https://'+q);
     if(u.username||u.password||u.origin===location.origin)return 'home';
@@ -470,10 +504,10 @@ function browseValue(value){
 }
 document.addEventListener('submit',e=>{
   const form=e.target;
-  if(!form.matches('.webbar,.map-query'))return;
+  if(!form.matches('.webbar,.map-query,.desk-search'))return;
   e.preventDefault();
   const value=form.querySelector('input').value.trim();
-  if(value)showPage(form.closest('.miniweb'),form.matches('.map-query')?'maps:'+value:browseValue(value));
+  if(value)showPage(form.closest('.miniweb'),form.matches('.map-query')?'maps:'+value:form.matches('.desk-search')?'google:'+value:browseValue(value));
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('.miniweb button[type=button],.miniweb [data-page]');
