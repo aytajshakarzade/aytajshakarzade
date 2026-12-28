@@ -405,7 +405,7 @@ function bonusGame(mode){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bonus]');if(b)bonusGame(b.dataset.bonus)});
 
 function gamesView(){
-  return `<div class="arcade"><h2>Games</h2><div class="game-grid">
+  return `<div class="arcade"><h2>Games</h2><div class="game-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr))">
     <button data-playcat>${kitten()}<strong>Purr &amp; Pair</strong><span>Match cards to unlock kitten accessories and stickers.</span><b>Play</b></button>
     <button data-stars><span class="stars-art">✦ ✧</span><strong>Star Trail</strong><span>Remember the glowing stars. Repeat five patterns to earn a sticker.</span><b>Play</b></button>
     <button data-bonus="catch"><span class="stars-art">🐾</span><strong>Paw Sprint</strong><span>Catch 12 paw prints before time runs out.</span><b>Play</b></button>
@@ -532,7 +532,7 @@ function loadSearch(){
 }
 // Only individual videos and playlists use the official YouTube player.
 function youtubeRoute(raw){
-  const q=raw.trim();
+  const q=String(raw||"").trim();
   if(/^youtube(?:\s|$)/i.test(q))return 'videos:'+q.slice(7).trim();
   let u;
   try{u=new URL(/^https?:/i.test(q)?q:'https://'+q)}catch{return ''}
@@ -557,12 +557,14 @@ function videoPage(pane,route){
   const frame=document.createElement('iframe');
   frame.title='YouTube video player';frame.allowFullscreen=true;
   frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.allow='encrypted-media; picture-in-picture; fullscreen; accelerometer; gyroscope';
+  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; accelerometer; gyroscope';
   const path=route.startsWith('watch:')?term+'?':'videoseries?list='+encodeURIComponent(term)+'&';
-  frame.src='https://www.youtube.com/embed/'+path+'playsinline=1&origin='+encodeURIComponent(location.origin);
+  frame.src='https://www.youtube-nocookie.com/embed/'+path+'playsinline=1&origin='+encodeURIComponent(location.origin);
   body.append(frame);
   const note=document.createElement('small');note.className='webnotice';
-  note.textContent='If the creator restricts playback, choose another video with ← or search above.';
+  note.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap';
+  note.innerHTML='<button type="button" class="retry-video">Reload player</button><button data-page="videos:">Find another video</button><span style="flex:1;min-width:130px">Some videos are restricted by the owner or network.</span>';
+  note.querySelector('.retry-video').onclick=()=>{frame.src=frame.src};
   body.append(note);
 }
 function resultRoute(link){
@@ -677,7 +679,7 @@ document.addEventListener('submit',e=>{
   if(value)showPage(form.closest('.miniweb'),form.matches('.video-search')?(youtubeRoute(value)||'videos:'+value):form.matches('.map-query')?'maps:'+value:form.matches('.desk-search')?(youtubeRoute(value)||'google:'+value):browseValue(value));
 });
 document.addEventListener('click',e=>{
-  const b=e.target.closest('.miniweb button[type=button],.miniweb [data-page]');
+  const b=e.target.closest('.miniweb [data-nav],.miniweb [data-page]');
   if(!b)return;
   showPage(b.closest('.miniweb'),b.dataset.page||'home',({back:-1,next:1})[b.dataset.nav]||0);
 });
