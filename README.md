@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://aytajshakarzade.github.io/aytajshakarzade/"><img src="assets/desktop-live.svg" width="100%" alt="Interactive personal desktop: click to launch the workspace"></a>
+<a href="https://aytajshakarzade.github.io/aytajshakarzade/"><img src="assets/desktop-live.svg?v=kitten2" width="100%" alt="Interactive personal desktop: click to launch the workspace"></a>
 
 <sub><a href="https://aytajshakarzade.github.io/aytajshakarzade/"><b>Open interactive desktop ↗</b></a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#search">Search desktop</a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#surprise"><b>🎮 Surprise me</b></a></sub>
 
