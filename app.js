@@ -50,7 +50,7 @@ document.addEventListener('click',e=>{const target=e.target.closest('button');if
 $('#start-btn').onclick=()=>{$('#start').hidden=!$('#start').hidden};$('#sleep').onclick=()=>$('#start').hidden=true;$('#show-desktop').onclick=()=>{state.forEach(({w})=>w.hidden=true);$('#start').hidden=true};
 document.addEventListener('submit',e=>{if(!e.target.matches('.term-input'))return;e.preventDefault();const input=e.target.querySelector('input'),cmd=input.value.trim().toLowerCase();input.value='';const history=e.target.previousElementSibling;if(cmd==='clear'){history.textContent='';return}const responses={surprise:'Opening Purr & Pair…',search:'Opening search…',help:'whoami · ls · projects · surprise · search · github · linkedin · clear',whoami:'Aytaj Shakarzade — Software Engineering / AI / Product Development',ls:'My Projects   About Me   Tech Stack   My Journey   AI Lab   Contact',projects:'Opening Projects Explorer…',github:'Opening GitHub…',linkedin:'Opening LinkedIn…'};const line=document.createElement('p');line.textContent=`$ ${cmd}\n${responses[cmd]||'Unknown command. Try help.'}`;line.style.whiteSpace='pre-wrap';history.append(line);if(cmd==='projects')launchRoute('projects');if(cmd==='surprise')surprise();if(cmd==='search')openFinder();if(cmd==='github')window.open(github,'_blank','noopener');if(cmd==='linkedin')window.open(linkedin,'_blank','noopener');});
 function clock(){const now=new Date();$('#time').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',hour:'2-digit',minute:'2-digit',hour12:false}).format(now);$('#date').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',day:'2-digit',month:'2-digit',year:'numeric'}).format(now)}clock();setInterval(clock,1000);
-function setWallpaper(key){const walls={aurora:'',lake:'url(assets/wallpaper.jpg) center/cover no-repeat',blue:'linear-gradient(145deg,#c6d9eb,#8ba8d0)',peach:'linear-gradient(145deg,#fff2dc,#e5b5bf)'};if(!(key in walls))key='aurora';$('.wallpaper').style.background=walls[key];screenEl.classList.toggle('dark-wall',key==='lake');try{localStorage.setItem('desktop-wallpaper',key)}catch(e){}}try{setWallpaper(localStorage.getItem('desktop-wallpaper')||'peach')}catch(e){}
+function setWallpaper(key){const walls={aurora:'',lake:'url(assets/wallpaper.jpg) center/cover no-repeat',blue:'linear-gradient(145deg,#c6d9eb,#8ba8d0)',peach:'radial-gradient(ellipse at 76% 22%,#fff2e8a6,transparent 48%),linear-gradient(143deg,#fff0d6 4%,#f8cdd2 56%,#c9c3ef)'};if(!(key in walls))key='aurora';$('.wallpaper').style.background=walls[key];screenEl.classList.toggle('dark-wall',key==='lake');try{localStorage.setItem('desktop-wallpaper',key)}catch(e){}}try{setWallpaper(localStorage.getItem('desktop-wallpaper')||'peach')}catch(e){}
 
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!finder.open&&!$('#pair-game')&&!document.fullscreenElement){if(!$('#start').hidden){$('#start').hidden=true;return}const visible=[...state.values()].map(s=>s.w).filter(w=>!w.hidden).sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex));if(visible[0])visible[0].hidden=true;}});
@@ -128,7 +128,12 @@ function surprise() {
   const find=s=>game.querySelector(s);
   const board=find('.tiles'), hint=find('.hint'), prize=find('.prize');
   const faces=[['folder','Folder'],['terminal','Terminal'],['mail','Mail'],['pc','Computer'],['settings','Gear'],['folder-climate','Green folder']];
-  let goal=4;
+  let goal=[4,6,8].includes(Number(readLocal('pair-level')))?Number(readLocal('pair-level')):4;
+  faces.push(['kitten','Kitten'],['paint','Palette']);
+  const modes=document.createElement('div');modes.className='pair-modes';
+  modes.innerHTML='<button>4 pairs</button><button>6 pairs</button><button>8 pairs</button>';
+  hint.before(modes);
+  [...modes.children].forEach((b,i)=>b.onclick=()=>{goal=[4,6,8][i];writeLocal('pair-level',goal);startRound()});
   let first, locked, pairs, turns, timer;
   const update=()=>find('.stats').textContent=pairs+' / '+goal+' pairs · '+turns+' moves';
   const finish=()=>{
@@ -138,7 +143,7 @@ function surprise() {
       localStorage.setItem('pair-best-'+goal,String(best));
     } catch {}
     hint.textContent='Purrfect! '+turns+' moves · Best on this device: '+best;
-    board.hidden=true;
+    modes.hidden=true;board.hidden=true;
     board.style.display='none';
     prize.hidden=false;
     award(prize);
@@ -149,7 +154,7 @@ function surprise() {
   };
   function cover(card,i){
     card.className='';
-    card.textContent='✦';
+    card.textContent='✧';
     card.setAttribute('aria-label','Card '+(i+1));
   }
   function startRound(){
@@ -157,8 +162,8 @@ function surprise() {
     first=null;locked=false;pairs=turns=0;
 
 
-    goal=4+Math.min(2,Math.floor(wins/2));
-    hint.textContent='Match '+goal+' pairs to win '+looks[1+wins%5][0]+' and a PNG sticker.';
+    modes.hidden=false;[...modes.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(goal===[4,6,8][i])));
+    hint.textContent='Match '+goal+' pairs · '+looks[1+wins%5][0]+' sticker'+(readLocal('pair-best-'+goal)?' · Best: '+readLocal('pair-best-'+goal):'');
     board.hidden=false;board.style.display='grid';board.replaceChildren();
     prize.hidden=true;find('.again').textContent='Shuffle';
     update();
@@ -290,7 +295,7 @@ function dress(i){
   if(!looks[i]||i>wins)return;
   outfit=i;writeLocal('purr-look',i);
   pet.querySelector('span').innerHTML=kitten();
-  for(const [id,s] of state)if(s.route==='closet')render(id,'closet');
+  for(const [id,s] of state)if(['closet','games'].includes(s.route))render(id,s.route);
 }
 function walk(){
   clearTimeout(petTimer);
@@ -346,108 +351,57 @@ document.addEventListener('click',ev=>{
 
 
 let scratch=readLocal('purr-note');
-function bonusGame(mode){
+function gardenGame(){
   if($('#pair-game'))return;
-  const speed=mode==='catch',title=speed?'Paw Sprint':'Moon Garden';
-  const d=document.createElement('dialog');d.id='pair-game';d.className='trail bonus';d.setAttribute('aria-label',title);
-  d.innerHTML='<header><strong>'+title+'</strong><button aria-label="Close game">×</button></header><p></p><div class="garden"></div><div class="prize" hidden></div><button class="new-round">Start</button>';
+  const d=document.createElement('dialog');d.id='pair-game';d.className='trail moon-play';
+  d.setAttribute('aria-label','Moon Garden');
+  d.innerHTML='<header><strong>☾ Moon Garden</strong><button aria-label="Close game">×</button></header><p>Grow nine flowers. Each tap flips its tile and the neighbours above, below, left and right.</p><div class="round-info" aria-live="polite"></div><div class="garden"></div><div class="prize" hidden></div><footer><button>Undo</button><button>Hint</button><button>Restart</button></footer>';
   document.body.append(d);
-  const info=d.querySelector('p'),board=d.querySelector('.garden'),prize=d.querySelector('.prize'),start=d.querySelector('.new-round');
-  let timer,active=false,points=0,target=-1,end=0,lights=0,solution=0;
+  const board=d.querySelector('.garden'),prize=d.querySelector('.prize'),info=d.querySelector('.round-info');
+  const [undo,hint,reset]=d.querySelectorAll('footer button');
   const masks=Array.from({length:9},(_,i)=>[i,i-3,i+3,i%3?i-1:-1,i%3<2?i+1:-1].reduce((m,k)=>k<0||k>8?m:m|1<<k,0));
-  const cells=masks.map((_,i)=>{const b=document.createElement('button');b.onclick=()=>tap(i);board.append(b);return b});
-  function update(){
-    cells.forEach((b,i)=>{
-      const on=speed?target===i:!!(lights&(1<<i));
-      b.classList.toggle('lit',on);b.textContent=speed?(on?'🐾':'·'):(on?'✿':'☾');
-      b.setAttribute('aria-label',(speed?(on?'Paw':'Empty'):(on?'Flower':'Moon'))+' '+(i+1));
-    });
-    if(!speed)info.textContent='Turn all moons into flowers. Each tap flips a cross. Moves: '+points;
-  }
-  function move(){target=(target+1+Math.floor(Math.random()*8))%9;update()}
-  function stop(win){
-    active=false;clearInterval(timer);start.hidden=false;start.textContent='Play again';board.hidden=true;
-    if(!win){info.textContent=points+' of 12 paws. Try again!';return}
-    info.textContent=speed?'All 12 paws caught!':'Garden complete in '+points+' moves!';
-    prize.hidden=false;award(prize);
-  }
-  function tick(){
-    const left=Math.ceil((end-Date.now())/1000);
-    if(left<=0){stop(false);return}
-    info.textContent=points+' / 12 paws · '+left+' seconds';
-  }
-  function tap(i){
-    if(!active)return;
-    if(speed){
-      if(Date.now()>=end)return stop(false);
-      if(i!==target)return;
-      if(++points===12)return stop(true);
-      move();tick();
-    }else{
-      points++;lights^=masks[i];solution^=1<<i;
-      if(lights===511)return stop(true);
-      update();
-    }
-  }
-  start.onclick=()=>{
-    start.hidden=prize.hidden=true;board.hidden=false;points=0;active=true;
-    if(speed){end=Date.now()+20000;move();tick();timer=setInterval(tick,200)}
-    else{
-      lights=511;solution=[17,69,146,273,266,340][Math.floor(Math.random()*6)];
-      masks.forEach((m,i)=>{if(solution&(1<<i))lights^=m});update();
-    }
-  };
-  info.textContent=speed?'Catch 12 paw prints in 20 seconds.':'Grow nine flowers. Tap a moon to flip it and its neighbours.';
-  board.hidden=true;
-  d.querySelector('header button').onclick=()=>d.close();
-  d.onclose=()=>{clearInterval(timer);d.remove()};d.showModal();
-}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-bonus]');if(b)bonusGame(b.dataset.bonus)});
-
-function gamesView(){
-  return `<div class="arcade"><h2>Games</h2><div class="game-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr))">
-    <button data-playcat>${kitten()}<strong>Purr &amp; Pair</strong><span>Match cards to unlock kitten accessories and stickers.</span><b>Play</b></button>
-    <button data-stars><span class="stars-art">✦ ✧</span><strong>Star Trail</strong><span>Remember the glowing stars. Repeat five patterns to earn a sticker.</span><b>Play</b></button>
-    <button data-bonus="catch"><span class="stars-art">🐾</span><strong>Paw Sprint</strong><span>Catch 12 paw prints before time runs out.</span><b>Play</b></button>
-    <button data-bonus="moon"><span class="stars-art">☾ ✿</span><strong>Moon Garden</strong><span>Turn nine moons into flowers with a few clever taps.</span><b>Play</b></button></div>
-    <button data-route="closet">Kitten wardrobe →</button></div>`;
-}
-function starTrail(){
-  if($('#pair-game'))return;
-  const d=document.createElement('dialog');d.id='pair-game';d.className='trail';d.setAttribute('aria-label','Star Trail');
-  d.innerHTML=`<header><strong>✦ Star Trail</strong><button aria-label="Close game">×</button></header>
-  <p aria-live="polite"></p><div class="sky">${['Rose','Mint','Gold','Lilac'].map(n=>'<button aria-label="'+n+' star">✦<small>'+n+'</small></button>').join('')}</div><div class="prize" hidden></div><button class="restart">Start</button>`;
-  document.body.append(d);
-  const sky=d.querySelector('.sky'),stars=[...sky.children],hint=d.querySelector('p'),start=d.querySelector('.restart'),prize=d.querySelector('.prize');
-  let sequence=[],pos=0,playing=false,timer;
-  function cue(i){
-    if(!d.open)return;
-    if(i===sequence.length){playing=true;pos=0;hint.textContent='Your turn · 0 / '+sequence.length;return}
-    const s=stars[sequence[i]];s.classList.add('lit');
-    timer=setTimeout(()=>{s.classList.remove('lit');timer=setTimeout(()=>cue(i+1),220)},550);
-  }
-  function round(){
-    playing=false;
-    sequence.push(Math.floor(Math.random()*4));
-    hint.textContent='Watch the stars · Round '+sequence.length+' / 5';
-    timer=setTimeout(()=>cue(0),640);
-  }
-  hint.textContent='Watch the order, then tap the same stars.';
-  start.onclick=()=>{sequence=[];start.hidden=prize.hidden=true;sky.hidden=false;round()};
-  stars.forEach((b,i)=>b.onclick=()=>{
-    if(!playing)return;
-    if(sequence[pos]!==i){playing=false;hint.textContent='Almost! You cleared '+(sequence.length-1)+' rounds.';start.textContent='Try again';start.hidden=false;return}
-    pos++;hint.textContent='Your turn · '+pos+' / '+sequence.length;
-    if(pos<sequence.length)return;
-    playing=false;
-    if(sequence.length<5){round();return}
-    hint.textContent='Five perfect rounds!';sky.hidden=true;prize.hidden=start.hidden=false;start.textContent='Play again';award(prize);
+  const levels=[17,69,266,281,325,186,371,438,493];
+  let stage=Math.max(0,Number(readLocal('moon-stage'))||0),solution,lights,moves=[],won;
+  const cells=masks.map((_,i)=>{
+    const b=document.createElement('button');b.onclick=()=>tap(i);
+    b.onpointerenter=b.onfocus=()=>cells.forEach((t,k)=>t.classList.toggle('preview',!!(masks[i]&(1<<k))));
+    b.onpointerleave=b.onblur=()=>cells.forEach(t=>t.classList.remove('preview'));board.append(b);return b;
   });
-  d.querySelector('header button').onclick=()=>d.close();
-  d.onclose=()=>{clearTimeout(timer);d.remove()};d.showModal();
+  function draw(){
+    cells.forEach((b,i)=>{
+      const on=!!(lights&(1<<i));
+      b.classList.remove('clue');b.classList.toggle('lit',on);b.textContent=on?'✿':'☾';
+      b.setAttribute('aria-label',(on?'Flower':'Moon')+' '+(i+1));
+    });
+    info.textContent='Garden '+(stage%levels.length+1)+' / 9   ·   '+moves.length+' moves   ·   '+lights.toString(2).replaceAll('0','').length+' / 9 in bloom';
+    undo.disabled=!moves.length;
+  }
+  function flip(i){lights^=masks[i];solution^=1<<i;draw()}
+  function tap(i){
+    if(won)return;moves.push(i);flip(i);
+    if(lights!==511)return;
+    won=true;stage++;writeLocal('moon-stage',stage);board.hidden=true;undo.hidden=hint.hidden=true;
+    prize.hidden=false;info.textContent='All nine flowers bloomed in '+moves.length+' moves!';
+    award(prize);reset.textContent='Next garden';reset.focus();
+  }
+  function start(){
+    won=false;lights=511;moves=[];solution=levels[stage%levels.length];
+    masks.forEach((m,i)=>{if(solution&(1<<i))lights^=m});
+    prize.hidden=true;board.hidden=undo.hidden=hint.hidden=false;reset.textContent='Restart';draw();
+  }
+  undo.onclick=()=>{if(moves.length&&!won)flip(moves.pop())};
+  hint.onclick=()=>{if(!won){const n=masks.findIndex((_,i)=>solution&(1<<i));cells[n].classList.add('clue');info.textContent='Try tile '+(n+1)+' · Look for the gold ring.'}};
+  reset.onclick=start;d.querySelector('header button').onclick=()=>d.close();
+  d.onclose=()=>d.remove();start();d.showModal();
 }
-document.addEventListener('click',e=>{if(e.target.closest('[data-stars]'))starTrail()});
-
+document.addEventListener('click',e=>{if(e.target.closest('[data-garden]'))gardenGame()});
+function gamesView(){
+  return `<div class="arcade"><header><h2>Games</h2><button data-route="closet">Wardrobe · ${Math.min(5,wins)} / 5 →</button></header>
+    <div class="game-grid">
+    <button data-playcat><span class="pair-art">${kitten()}</span><strong>Purr &amp; Pair</strong><span>Remember the cards and find every pair. Pick your own difficulty.</span><b>Play memory</b></button>
+    <button data-garden><span class="moon-art">☾<i>✦</i><em>✿</em></span><strong>Moon Garden</strong><span>Bring nine little gardens to life. Preview every move and ask for hints.</span><b>Garden ${1+(Number(readLocal('moon-stage'))||0)%9} of 9</b></button></div>
+    <p>Win either game to dress your kitten and collect a sticker.</p></div>`;
+}
 const paintUI=`<div class="studio"><div class="tools"><input aria-label="Brush colour" type="color" value="#6755aa"><input aria-label="Brush size" type="range" min="2" max="48" value="9"><button>Undo</button><button>Eraser</button><button>Clear</button><button>Save PNG</button></div><canvas aria-label="Sketch pad" width="960" height="600"></canvas><small>Draw with a mouse or finger. Save before closing.</small></div>`;
 function initPaint(w){
   const c=w.querySelector('.studio canvas'),ctx=c.getContext('2d'),history=[];
@@ -544,6 +498,76 @@ function youtubeRoute(raw){
   if(/^[\w-]{10,90}$/.test(list||''))return 'list:'+list;
   return 'videos:'+(u.searchParams.get('search_query')||parts.find(x=>x.startsWith('@'))||'');
 }
+let ytReady;
+function loadYouTube(){
+  if(window.YT?.Player)return Promise.resolve(window.YT);
+  if(!ytReady)ytReady=new Promise((resolve,reject)=>{
+    const tag=document.createElement('script');
+    const fail=()=>{ytReady=null;tag.remove();reject(new Error('Player API unavailable'))};
+    const timeout=setTimeout(fail,12000);
+    window.onYouTubeIframeAPIReady=()=>{clearTimeout(timeout);resolve(window.YT)};
+    tag.onerror=()=>{clearTimeout(timeout);fail()};
+    tag.src='https://www.youtube.com/iframe_api';document.head.append(tag);
+  });
+  return ytReady;
+}
+function embedVideo(body,route,term){
+  const single=route.startsWith('watch:');
+  if(!/^[\w-]{10,90}$/.test(term))return;
+  const bar=document.createElement('div');bar.className='video-status';
+  bar.innerHTML='<span role="status">Loading player…</span><button type="button" class="retry-video">Reload</button><button data-page="videos:">Browse</button>';
+  const status=bar.firstElementChild,retry=bar.querySelector('.retry-video');
+  body.append(bar);
+  let frame,player,timer,epoch=0,last=0,active=false,started=false;
+  function clear(){
+    epoch++;clearTimeout(timer);try{player?.destroy()}catch{}
+    frame?.remove();player=null;
+  }
+  const observer=new MutationObserver(()=>{if(!body.isConnected){clear();observer.disconnect()}});
+  observer.observe(document.body,{childList:true,subtree:true});
+  function stalled(){
+    if(!body.isConnected||!active)return;
+    const pos=Number(player?.getCurrentTime?.())||0;
+    if(pos>last+.1){started=true;last=pos;status.textContent='Playing';timer=setTimeout(stalled,6000);return}
+    status.textContent=started?'Playback stalled. Retry at the last position.':'No video data yet. Retry or choose another video.';
+    retry.textContent='Retry';timer=setTimeout(stalled,3500);
+  }
+  function mount(resume){
+    clear();const id=epoch;
+    active=false;started=false;retry.textContent='Reload';status.textContent='Loading player…';
+    frame=document.createElement('iframe');frame.title='YouTube video player';frame.allowFullscreen=true;
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; accelerometer; gyroscope';
+    const params=new URLSearchParams({playsinline:'1',enablejsapi:'1',origin:location.origin,rel:'0'});
+    if(!single)params.set('list',term);
+    if(resume&&single&&last>=1)params.set('start',Math.floor(last));
+    frame.src='https://www.youtube-nocookie.com/embed/'+(single?term:'videoseries')+'?'+params;
+    body.prepend(frame);
+    timer=setTimeout(()=>{status.textContent='Press play in the video, or reload if the player is blank.'},11000);
+    loadYouTube().then(YT=>{
+      if(!body.isConnected||epoch!==id)return;
+      player=new YT.Player(frame,{events:{
+        onReady:e=>{if(id!==epoch)return;clearTimeout(timer);status.textContent='Ready · Press play';if(resume)e.target.playVideo()},
+        onAutoplayBlocked:()=>{if(id===epoch)status.textContent='Press play inside the video.'},
+        onStateChange:e=>{
+          if(epoch!==id)return;
+          clearTimeout(timer);active=e.data===1||e.data===3;
+          if(active){
+            last=Number(e.target.getCurrentTime())||0;
+            status.textContent=e.data===3?'Buffering…':'Starting…';
+            timer=setTimeout(stalled,e.data===3?8500:1600);
+          }else status.textContent=({0:'Finished',2:'Paused',5:'Ready · Press play'})[e.data]||'Ready · Press play';
+        },
+        onError:e=>{
+          if(epoch!==id)return;
+          active=false;clearTimeout(timer);
+          status.textContent=({2:'Invalid video link.',5:'This browser could not decode the video.',100:'Video is private or unavailable.',101:'The owner disabled embedded playback.',150:'The owner disabled embedded playback.',153:'YouTube could not verify this site.'})[e.data]||'YouTube could not play this video.';
+        }
+      }});
+    }).catch(()=>{if(id===epoch){clearTimeout(timer);status.textContent='Use the video controls. Playback monitoring is unavailable.'}});
+  }
+  retry.onclick=()=>mount(true);mount(false);
+}
 function videoPage(pane,route){
   const term=route.slice(route.indexOf(':')+1);
   pane.innerHTML='<form class="map-query video-search"><input aria-label="Find a YouTube video" placeholder="Search YouTube or paste a video link" required><button>Search</button></form><div class="video-body"></div>';
@@ -551,21 +575,10 @@ function videoPage(pane,route){
   if(route.startsWith('videos:')){
     pane.querySelector('input').value=term;
     if(term)desktopGoogle(body,'site:youtube.com/watch '+term);
-    else body.innerHTML='<div class="webhome"><h2>YouTube</h2><p>Find videos with Google or paste a YouTube link above.</p><div class="tools"><button data-page="videos:Baku city tour">Baku city tour</button><button data-page="videos:NASA space station">Space station</button><button data-page="videos:kitten adventures">Kittens</button></div><small>Only videos that allow embedding can play here.</small></div>';
+    else body.innerHTML='<div class="webhome cinema"><span class="screen-play">▶</span><h2>YouTube</h2><p>Search with Google or paste a video link.</p><div class="tools"><button data-page="videos:Baku city tour">Baku city tour</button><button data-page="videos:NASA space station">Space station</button><button data-page="videos:kitten adventures">Kittens</button></div><small>Only videos that allow embedding can play here.</small></div>';
     return;
   }
-  const frame=document.createElement('iframe');
-  frame.title='YouTube video player';frame.allowFullscreen=true;
-  frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen; accelerometer; gyroscope';
-  const path=route.startsWith('watch:')?term+'?':'videoseries?list='+encodeURIComponent(term)+'&';
-  frame.src='https://www.youtube-nocookie.com/embed/'+path+'playsinline=1&origin='+encodeURIComponent(location.origin);
-  body.append(frame);
-  const note=document.createElement('small');note.className='webnotice';
-  note.style.cssText='display:flex;align-items:center;gap:6px;flex-wrap:wrap';
-  note.innerHTML='<button type="button" class="retry-video">Reload player</button><button data-page="videos:">Find another video</button><span style="flex:1;min-width:130px">Some videos are restricted by the owner or network.</span>';
-  note.querySelector('.retry-video').onclick=()=>{frame.src=frame.src};
-  body.append(note);
+  embedVideo(body,route,term);
 }
 function resultRoute(link){
   try{
