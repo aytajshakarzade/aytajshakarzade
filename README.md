@@ -4,7 +4,9 @@
 
 <sub><a href="https://aytajshakarzade.github.io/aytajshakarzade/"><b>Open interactive desktop ↗</b></a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#search">Search desktop</a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#surprise"><b>🎮 Surprise me</b></a></sub>
 
-<sub>🐾 <b>Purr &amp; Pair</b> · Match four pairs to unlock a mystery project. <a href="https://aytajshakarzade.github.io/aytajshakarzade/#surprise">Play now ↗</a></sub>
+<sub>🐾 <b>Purr &amp; Pair</b> · Win accessories for your kitten and download sticker PNGs. <a href="https://aytajshakarzade.github.io/aytajshakarzade/#surprise">Play now ↗</a></sub>
+
+<sub><a href="https://aytajshakarzade.github.io/aytajshakarzade/#web">Browser</a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#notes">Notepad</a> · <a href="https://aytajshakarzade.github.io/aytajshakarzade/#closet">Kitten wardrobe</a></sub>
 
 <table><tr>
 <td align="center" width="12.5%"><a href="https://github.com/aytajshakarzade/aytajshakarzade#project-explorer"><img src="assets/folder.svg" width="39" alt=""><br><sub><b>Projects</b></sub></a></td>
@@ -253,7 +255,7 @@ ai  software-engineering  product-development
 $ projects
 ```
 
-Try `surprise` to play Purr & Pair and unlock a mystery project or `search` to find one by technology.
+Try `surprise` to play Purr & Pair, earn accessories and discover a project or `search` to find one by technology.
 
 [Open the interactive terminal](https://aytajshakarzade.github.io/aytajshakarzade/#terminal)
 
