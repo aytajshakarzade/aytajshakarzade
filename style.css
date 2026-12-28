@@ -187,3 +187,55 @@ body{background:#24282b;display:block}
 @media(min-width:721px) and (min-height:601px){.desktop-icons{grid-template-rows:repeat(6,minmax(58px,77px))}}
 @media(max-height:545px){.desktop-icons{grid-template-rows:repeat(4,minmax(42px,68px));grid-auto-columns:min(72px,18vw)}}
 @media(max-width:720px){.desktop-icons{gap:2px}.desktop-icon img{max-width:39px;max-height:39px}.desktop-icon{gap:2px}.desktop-icon span{font-size:11px}}
+
+/* Desktop polish */
+.screen .window{border-radius:16px;border:1px solid #ffffffde;background:#fcfbff;box-shadow:0 18px 55px #46365830,0 3px 7px #42325e15;max-height:calc(100% - 54px)}
+.screen .window:not(.max){top:3%;height:min(630px,calc(94% - 50px))}
+.screen .win-title,.screen .toolbar{background:#f7f5fb;border-color:#eae5f0}
+.screen .win-title{font-weight:600;color:#433e59}
+.screen .side{background:#f7f6fc;border-right:1px solid #ece8f5}
+.screen .desktop-icon{border-radius:14px}
+.screen .desktop-icon:hover,.screen .desktop-icon:focus-visible{box-shadow:0 7px 20px #7d527619;background:#fffcfc65}
+.screen .taskbar{background:#fffafbd9;backdrop-filter:blur(24px) saturate(1.3)}
+.screen .task-btn{border-radius:12px}
+.video-status{display:flex;align-items:center;flex-wrap:wrap;padding:8px 12px;gap:6px;background:#f7f6fc}
+.video-status span{flex:1;min-width:110px;font-size:12px;color:#423e59}
+.video-status button{padding:7px 10px;font-size:12px}
+.webpage .webhome{background:radial-gradient(ellipse at top left,#fff6e7,transparent 70%),linear-gradient(135deg,#fae1ec,#dfdef9)}
+.miniweb .webhome .tools button{background:#ffffffdc;box-shadow:0 3px 8px #4935760c;transition:box-shadow .15s}
+.miniweb .webhome .tools button:hover{box-shadow:0 4px 12px #50306124}
+.screen-play{display:inline-block;padding:9px 21px 9px 25px;color:white;background:#dd4060;border-radius:17px;font-size:21px;box-shadow:0 8px 18px #d4406330;margin-bottom:12px}
+.arcade{max-width:660px;margin:auto;padding:5px 3px;color:#393451}
+.arcade header,.moon-play footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.arcade header button{font-size:12px;background:#eee9fb}
+.arcade .game-grid{margin:16px 0;gap:16px}
+.arcade .game-grid button{border-radius:24px;padding:18px 16px;gap:9px;box-shadow:0 7px 12px #65507c0c}
+.arcade .game-grid button:first-child{background:linear-gradient(150deg,#ffefd7,#ffd9e1);color:#613c50}
+.arcade .game-grid button:nth-child(2){color:#fdfaff;background:radial-gradient(circle at 55% 18%,#8d77be,#423869 84%)}
+.arcade .game-grid button:hover{box-shadow:0 6px 20px #69549535}
+.arcade .game-grid strong{font-size:21px;letter-spacing:-.6px}
+.arcade .game-grid b{background:#fff;color:#4d4166;padding:10px 20px}
+.arcade p{text-align:center;color:#6a627c;font-size:12px}
+.pair-art,.moon-art{display:grid;place-items:center;position:relative;width:125px;height:96px;font-style:normal}
+.pair-art:before,.pair-art:after{content:'✧';display:grid;place-items:center;position:absolute;border-radius:10px;width:45px;height:64px;background:#b8a8ec;color:white;border:3px solid white;font-size:22px;transform:rotate(-19deg);left:2px;top:7px}
+.pair-art:after{left:auto;right:0;transform:rotate(19deg);background:#f29caa}
+.arcade .pair-art svg{position:relative;z-index:1;width:93px;height:93px;transform:translate(4px,6px)}
+.moon-art{font:80px/1 Georgia,serif;color:#ffedb0;transform:rotate(-18deg);text-shadow:0 0 20px #fff49c6b}
+.moon-art i,.moon-art em{position:absolute;font:25px Georgia;right:12px;top:16px}
+.moon-art em{font-size:47px;right:17px;top:48px;color:#ffaec6}
+#pair-game .pair-modes:not([hidden]){display:flex;justify-content:center;gap:7px;margin:8px 0}
+#pair-game .pair-modes [aria-pressed=true]{background:#564b86;color:white}
+#pair-game .tiles{max-width:min(100%,48dvh);margin:12px auto 19px}
+#pair-game .tiles button{aspect-ratio:1;background:linear-gradient(140deg,#ae9ee4,#7667b4);border-radius:17px}
+#pair-game .tiles button.up{background:#fff}
+#pair-game .tiles button.hit{background:#d6f6e8}
+.moon-play{background:linear-gradient(165deg,#3c345e,#665891);color:#fff;border-radius:26px}
+.moon-play .round-info{color:#fff0bc;font-size:13px;margin:15px 0}
+.moon-play footer{margin-top:14px;justify-content:center}
+.moon-play .garden button{color:#ffeabb;background:#ffffff16;border:1px solid #fff4;border-radius:18px}
+.moon-play .garden button.lit{background:#ffdfeb;color:#a83b6b;box-shadow:none}
+.moon-play .garden button.preview{border-color:#fff;box-shadow:inset 0 0 0 2px #fff9}
+.moon-play .garden button.clue{outline:4px solid #ffd768;outline-offset:1px}
+.moon-play button:disabled{opacity:.45}
+.moon-play .prize{color:white}
+@media(max-width:720px){.screen .window:not(.max){top:2%!important;max-height:calc(96% - 49px)}.arcade .game-grid{gap:10px}.video-status button{font-size:11px;padding:7px}.miniweb .webbar{padding:5px;gap:3px}.miniweb .webbar button{padding:8px}.webpage .map-query{padding:5px}.webpage .webhome{padding:18px 10px}.video-body iframe{min-height:200px}}
